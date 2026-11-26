@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planos de Ensino</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            padding: 40px;
+        }
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
+
+        .cabecalho {
+            width: 100%;
+            max-width: 1450px;
+            margin: 0 auto 35px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* =========================
+           BOTÃO VOLTAR
+        ========================= */
+
+        .voltar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            min-width: 120px;
+            height: 48px;
+
+            padding: 0 18px;
+
+            border-radius: 25px;
+
+            background: linear-gradient(135deg, #087cf5, #0752c8);
+
+            color: white;
+            text-decoration: none;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            box-shadow: 0 5px 15px rgba(0, 87, 201, 0.25);
+
+            transition: 0.3s;
+
+            cursor: pointer;
+        }
+
+        .voltar:hover {
+            background: linear-gradient(135deg, #0752c8, #0647a5);
+
+            transform: translateX(-4px);
+
+            box-shadow: 0 8px 18px rgba(0, 87, 201, 0.35);
+        }
+
+        .voltar span:first-child {
+            font-size: 22px;
+        }
+
+        /* =========================
+           TÍTULO
+        ========================= */
+
+        .titulo-area h1 {
+            color: #0757c9;
+            font-size: 42px;
+            margin-bottom: 5px;
+        }
+
+        .titulo-area p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        /* =========================
+           GRID
+        ========================= */
+
+        .planos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+        }
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            min-height: 230px;
+            border-radius: 35px;
+
+            padding: 25px;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+
+            background: linear-gradient(135deg, #086ee5, #0649b4);
+
+            border: 5px solid #1685f5;
+
+            box-shadow:
+                0 8px 20px rgba(0, 77, 170, 0.20);
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 15px 30px rgba(0, 77, 170, 0.30);
+        }
+
+        /* =========================
+           ÁREA DO ÍCONE
+        ========================= */
+
+        .icone-area {
+            width: 170px;
+            height: 170px;
+
+            min-width: 170px;
+
+            border-radius: 50%;
+
+            background: rgba(0, 47, 130, 0.55);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-right: 30px;
+        }
+
+        .icone {
+            font-size: 75px;
+        }
+
+        /* =========================
+           TEXTO
+        ========================= */
+
+        .conteudo {
+            flex: 1;
+            color: white;
+        }
+
+        .conteudo h2 {
+            font-size: 34px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .conteudo p {
+            font-size: 17px;
+            color: #e5f1ff;
+            line-height: 1.4;
+        }
+
+        /* =========================
+           LINHA
+        ========================= */
+
+        .linha {
+            width: 150px;
+            height: 7px;
+
+            background: #19c5ed;
+
+            border-radius: 10px;
+
+            margin-top: 18px;
+        }
+
+        /* =========================
+           SETA
+        ========================= */
+
+        .seta {
+            color: white;
+
+            font-size: 60px;
+
+            margin-left: 15px;
+
+            font-weight: 200;
+        }
+
+        /* =========================
+           RESPONSIVO
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .planos {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: 200px;
+            }
+
+            .titulo-area h1 {
+                font-size: 34px;
+            }
+        }
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .cabecalho {
+                margin-bottom: 25px;
+            }
+
+            .titulo-area h1 {
+                font-size: 28px;
+            }
+
+            .titulo-area p {
+                font-size: 15px;
+            }
+
+            /* BOTÃO VOLTAR */
+
+            .voltar {
+                min-width: 100px;
+                height: 44px;
+
+                padding: 0 14px;
+
+                font-size: 14px;
+            }
+
+            .voltar span:first-child {
+                font-size: 19px;
+            }
+
+            /* CARD */
+
+            .card {
+                padding: 18px;
+
+                min-height: 170px;
+
+                border-radius: 25px;
+            }
+
+            /* ÍCONE */
+
+            .icone-area {
+                width: 100px;
+                height: 100px;
+
+                min-width: 100px;
+
+                margin-right: 18px;
+            }
+
+            .icone {
+                font-size: 45px;
+            }
+
+            /* TEXTO */
+
+            .conteudo h2 {
+                font-size: 23px;
+            }
+
+            .conteudo p {
+                font-size: 14px;
+            }
+
+            /* LINHA */
+
+            .linha {
+                width: 100px;
+                height: 5px;
+            }
+
+            /* SETA */
+
+            .seta {
+                font-size: 40px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         CABEÇALHO
+    ========================= -->
+
+    <header class="cabecalho">
+
+        <!-- BOTÃO VOLTAR -->
+
+        <a
+            href="#"
+            class="voltar"
+            onclick="voltarParaPainel(event)"
+        >
+
+            <span>←</span>
+
+            <span>Voltar</span>
+
+        </a>
+
+        <div class="titulo-area">
+
+            <h1>Planos de Ensino</h1>
+
+            <p>
+                Consulte os planos de ensino das disciplinas
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTEÚDO
+    ========================= -->
+
+    <main class="container">
+
+        <section class="planos">
+
+
+            <!-- PORTUGUÊS -->
+
+            <div
+                class="card"
+                onclick="abrirPlano('Português')"
+            >
+
+                <div class="icone-area">
+
+                    <div class="icone">
+                        📖
+                    </div>
+
+                </div>
+
+                <div class="conteudo">
+
+                    <h2>
+                        Português
+                    </h2>
+
+                    <p>
+                        Conteúdos, objetivos e atividades
+                        planejadas para a disciplina.
+                    </p>
+
+                    <div class="linha"></div>
+
+                </div>
+
+                <div class="seta">
+                    ›
+                </div>
+
+            </div>
+
+
+            <!-- MATEMÁTICA -->
+
+            <div
+                class="card"
+                onclick="abrirPlano('Matemática')"
+            >
+
+                <div class="icone-area">
+
+                    <div class="icone">
+                        📐
+                    </div>
+
+                </div>
+
+                <div class="conteudo">
+
+                    <h2>
+                        Matemática
+                    </h2>
+
+                    <p>
+                        Conteúdos e objetivos de aprendizagem
+                        do período escolar.
+                    </p>
+
+                    <div class="linha"></div>
+
+                </div>
+
+                <div class="seta">
+                    ›
+                </div>
+
+            </div>
+
+
+            <!-- HISTÓRIA -->
+
+            <div
+                class="card"
+                onclick="abrirPlano('História')"
+            >
+
+                <div class="icone-area">
+
+                    <div class="icone">
+                        🏛️
+                    </div>
+
+                </div>
+
+                <div class="conteudo">
+
+                    <h2>
+                        História
+                    </h2>
+
+                    <p>
+                        Temas, conteúdos e atividades
+                        previstas para a disciplina.
+                    </p>
+
+                    <div class="linha"></div>
+
+                </div>
+
+                <div class="seta">
+                    ›
+                </div>
+
+            </div>
+
+
+            <!-- CIÊNCIAS -->
+
+            <div
+                class="card"
+                onclick="abrirPlano('Ciências')"
+            >
+
+                <div class="icone-area">
+
+                    <div class="icone">
+                        🔬
+                    </div>
+
+                </div>
+
+                <div class="conteudo">
+
+                    <h2>
+                        Ciências
+                    </h2>
+
+                    <p>
+                        Conteúdos e experiências planejadas
+                        para o período letivo.
+                    </p>
+
+                    <div class="linha"></div>
+
+                </div>
+
+                <div class="seta">
+                    ›
+                </div>
+
+            </div>
+
+
+            <!-- GEOGRAFIA -->
+
+            <div
+                class="card"
+                onclick="abrirPlano('Geografia')"
+            >
+
+                <div class="icone-area">
+
+                    <div class="icone">
+                        🌎
+                    </div>
+
+                </div>
+
+                <div class="conteudo">
+
+                    <h2>
+                        Geografia
+                    </h2>
+
+                    <p>
+                        Temas relacionados ao espaço,
+                        sociedade e território.
+                    </p>
+
+                    <div class="linha"></div>
+
+                </div>
+
+                <div class="seta">
+                    ›
+                </div>
+
+            </div>
+
+
+            <!-- EDUCAÇÃO FÍSICA -->
+
+            <div
+                class="card"
+                onclick="abrirPlano('Educação Física')"
+            >
+
+                <div class="icone-area">
+
+                    <div class="icone">
+                        ⚽
+                    </div>
+
+                </div>
+
+                <div class="conteudo">
+
+                    <h2>
+                        Educação Física
+                    </h2>
+
+                    <p>
+                        Atividades físicas, esportes e
+                        práticas corporais.
+                    </p>
+
+                    <div class="linha"></div>
+
+                </div>
+
+                <div class="seta">
+                    ›
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           BOTÃO VOLTAR
+        ========================= */
+
+        function voltarParaPainel(event) {
+
+            event.preventDefault();
+
+            window.location.href = "/painel";
+
+        }
+
+
+        /* =========================
+           ABRIR PLANO
+        ========================= */
+
+        function abrirPlano(disciplina) {
+
+            localStorage.setItem(
+                "disciplinaSelecionada",
+                disciplina
+            );
+            if (disciplina === "Português") {
+                window.location.href =
+                    "/portugues";
+                return;
+            }
+
+
+            else if (disciplina === "Matemática") {
+
+                window.location.href =
+                    "/matematica";
+
+                return;
+            }
+
+
+            else if (disciplina === "História") {
+
+                window.location.href =
+                    "/historia";
+
+                return;
+            }
+
+
+            else if (disciplina === "Ciências") {
+
+                window.location.href =
+                    "/ciencias";
+
+                return;
+            }
+
+
+            else if (disciplina === "Geografia") {
+
+                window.location.href =
+                    "/geografia";
+
+                return;
+            }
+
+
+            else if (disciplina === "Educação Física") {
+
+                window.location.href =
+                    "/educacaofisica";
+
+                return;
+            }
+
+        }
+
+
+        /* =========================
+           OBTER DISCIPLINA
+        ========================= */
+
+        function obterDisciplinaSelecionada() {
+
+            return localStorage.getItem(
+                "disciplinaSelecionada"
+            );
+
+        }
+
+
+        /* =========================
+           VERIFICAR PLANO
+        ========================= */
+
+        function verificarPlano(disciplina) {
+
+            const chave =
+                "plano" +
+                disciplina
+                    .normalize("NFD")
+                    .replace(
+                        /[\u0300-\u036f]/g,
+                        ""
+                    )
+                    .replace(
+                        /\s/g,
+                        ""
+                    );
+
+            return localStorage.getItem(chave) !== null;
+
+        }
+
+
+        /* =========================
+           MOSTRAR INFORMAÇÃO
+        ========================= */
+
+        function mostrarInformacao(disciplina) {
+
+            if (verificarPlano(disciplina)) {
+
+                alert(
+                    "Existe um plano cadastrado para " +
+                    disciplina +
+                    "."
+                );
+
+            }
+
+            else {
+
+                alert(
+                    "Ainda não existe um plano cadastrado para " +
+                    disciplina +
+                    "."
+                );
+
+            }
+
+        }
+
+
+        /* =========================
+           INICIAR PÁGINA
+        ========================= */
+
+        window.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                console.log(
+                    "Página de Planos de Ensino carregada."
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

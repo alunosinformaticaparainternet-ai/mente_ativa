@@ -1,0 +1,1744 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel de Médias Escolares</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    #1680ff 0%,
+                    #0868df 40%,
+                    #0055c7 100%
+                );
+
+            color: #ffffff;
+            padding: 35px 5%;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+
+            position: fixed;
+            left: -5%;
+            bottom: -80px;
+
+            width: 110%;
+            height: 280px;
+
+            background:
+                repeating-radial-gradient(
+                    ellipse at center,
+                    transparent 0px,
+                    transparent 12px,
+                    rgba(255,255,255,0.12) 13px,
+                    transparent 15px
+                );
+
+            opacity: 0.5;
+            pointer-events: none;
+            transform: rotate(-4deg);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================
+           BOTÃO VOLTAR
+        ========================= */
+
+        header {
+            margin-bottom: 25px;
+        }
+
+        .voltar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 13px 24px;
+
+            background: rgba(255,255,255,0.18);
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            border: 2px solid rgba(255,255,255,0.7);
+            border-radius: 50px;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.18);
+
+            backdrop-filter: blur(5px);
+
+            transition: 0.3s ease;
+
+            cursor: pointer;
+        }
+
+        .voltar:hover {
+            background: #ffffff;
+            color: #0757c9;
+
+            transform: translateX(-5px);
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        /* =========================
+           TÍTULO
+        ========================= */
+
+        .titulo {
+            text-align: center;
+
+            font-size: 52px;
+            font-weight: 800;
+
+            margin-bottom: 45px;
+
+            letter-spacing: -1px;
+
+            text-shadow:
+                0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        /* =========================
+           INDICADORES
+        ========================= */
+
+        .indicadores {
+            width: 100%;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 30px;
+
+            margin-bottom: 38px;
+        }
+
+        .card {
+            min-height: 270px;
+
+            border-radius: 22px;
+            padding: 30px;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 18px
+                rgba(0, 48, 130, 0.20);
+
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(0, 35, 100, 0.28);
+        }
+
+        .card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 130%;
+            height: 110px;
+
+            bottom: -55px;
+            left: -15%;
+
+            border-top:
+                2px solid
+                rgba(255,255,255,0.20);
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 -10px 0 rgba(255,255,255,0.08),
+                0 -20px 0 rgba(255,255,255,0.06),
+                0 -30px 0 rgba(255,255,255,0.05);
+        }
+
+        .card-media {
+            background:
+                linear-gradient(
+                    145deg,
+                    #19b9ed,
+                    #1497e7
+                );
+        }
+
+        .card-aprovados {
+            background:
+                linear-gradient(
+                    145deg,
+                    #1678ed,
+                    #1261d5
+                );
+        }
+
+        .card-recuperacao {
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffc51c,
+                    #ffb800
+                );
+        }
+
+        .card-premio {
+            background:
+                linear-gradient(
+                    145deg,
+                    #19c88c,
+                    #08b97b
+                );
+        }
+
+        .card-titulo {
+            font-size: 23px;
+            font-weight: 700;
+
+            text-align: center;
+            margin-bottom: 20px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-numero {
+            font-size: 92px;
+            font-weight: 800;
+            line-height: 1;
+
+            position: relative;
+            z-index: 2;
+
+            text-shadow:
+                0 4px 5px
+                rgba(0,0,0,0.05);
+        }
+
+        /* =========================
+           ÁREA ADICIONAR ALUNO
+        ========================= */
+
+        .adicionar-area {
+            width: 100%;
+
+            background: #ffffff;
+
+            border-radius: 22px;
+
+            padding: 25px 30px;
+
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0, 40, 110, 0.18);
+        }
+
+        .botao-adicionar {
+            width: 100%;
+
+            padding: 17px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0757c9,
+                    #1680ff
+                );
+
+            color: white;
+
+            font-size: 21px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+            box-shadow:
+                0 6px 15px
+                rgba(0,70,180,0.25);
+        }
+
+        .botao-adicionar:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 9px 20px
+                rgba(0,70,180,0.35);
+        }
+
+        /* =========================
+           FORMULÁRIO
+        ========================= */
+
+        .formulario {
+            display: none;
+
+            margin-top: 25px;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            background: #f5f9ff;
+
+            border: 2px solid #dcecff;
+        }
+
+        .formulario.ativo {
+            display: block;
+        }
+
+        .formulario h2 {
+            color: #0757c9;
+
+            font-size: 27px;
+
+            margin-bottom: 22px;
+
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo label {
+            color: #222;
+
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .campo input {
+            width: 100%;
+
+            padding: 13px 15px;
+
+            border: 2px solid #d5d5d5;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        .campo input:focus {
+            border-color: #1680ff;
+
+            box-shadow:
+                0 0 0 3px rgba(22,128,255,0.12);
+        }
+
+        .botoes-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn-salvar,
+        .btn-cancelar {
+            flex: 1;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .btn-salvar {
+            background: #12b779;
+            color: white;
+        }
+
+        .btn-salvar:hover {
+            background: #0e9e68;
+        }
+
+        .btn-cancelar {
+            background: #e9e9e9;
+            color: #333;
+        }
+
+        .btn-cancelar:hover {
+            background: #d8d8d8;
+        }
+
+        .mensagem {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+        .mensagem.erro {
+            display: block;
+
+            background: #ffe3e3;
+            color: #c62828;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+
+            background: #dff8ec;
+            color: #087a4b;
+        }
+
+        /* =========================
+           TABELA
+        ========================= */
+
+        .tabela-container {
+            width: 100%;
+
+            background: #ffffff;
+
+            border-radius: 22px;
+
+            padding: 28px 35px 30px;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0, 40, 110, 0.18);
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            color: #151515;
+
+            min-width: 1050px;
+        }
+
+        thead tr {
+            border-bottom:
+                2px solid #e6e6e6;
+        }
+
+        th {
+            padding:
+                18px 12px;
+
+            font-size: 20px;
+
+            text-align: center;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+        th:first-child,
+        td:first-child {
+            text-align: left;
+        }
+
+        td {
+            padding:
+                20px 12px;
+
+            font-size: 19px;
+
+            text-align: center;
+
+            border-bottom:
+                1px solid #eeeeee;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f5f9ff;
+        }
+
+        .nome-aluno {
+            font-weight: 600;
+            color: #111111;
+        }
+
+        /* =========================
+           SITUAÇÃO
+        ========================= */
+
+        .situacao {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 9px;
+
+            min-width: 145px;
+
+            padding:
+                10px 18px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .aprovado {
+            background: #12b779;
+        }
+
+        .recuperacao {
+            background: #f7b900;
+        }
+
+        .estrela {
+            width: 27px;
+            height: 27px;
+
+            border: 2px solid white;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 15px;
+        }
+
+        /* =========================
+           BOTÕES DA TABELA
+        ========================= */
+
+        .acoes {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+        }
+
+        .btn-editar,
+        .btn-excluir {
+            border: none;
+
+            padding: 9px 13px;
+
+            border-radius: 8px;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .btn-editar {
+            background: #1680ff;
+        }
+
+        .btn-editar:hover {
+            background: #0757c9;
+
+            transform: translateY(-2px);
+        }
+
+        .btn-excluir {
+            background: #e53935;
+        }
+
+        .btn-excluir:hover {
+            background: #c62828;
+
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           RODAPÉ
+        ========================= */
+
+        .rodape {
+            text-align: right;
+
+            margin-top: 25px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            opacity: 0.65;
+        }
+
+        /* =========================
+           RESPONSIVIDADE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            body {
+                padding:
+                    30px 3%;
+            }
+
+            .titulo {
+                font-size: 42px;
+                margin-bottom: 40px;
+            }
+
+            .indicadores {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .card {
+                min-height: 230px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            body {
+                padding:
+                    25px 15px;
+            }
+
+            .titulo {
+                font-size: 32px;
+                margin-bottom: 30px;
+            }
+
+            .indicadores {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .card {
+                min-height: 210px;
+            }
+
+            .card-titulo {
+                font-size: 21px;
+            }
+
+            .card-numero {
+                font-size: 75px;
+            }
+
+            .tabela-container {
+                padding: 15px;
+            }
+
+            th {
+                font-size: 17px;
+            }
+
+            td {
+                font-size: 17px;
+                padding: 15px 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .botoes-form {
+                flex-direction: column;
+            }
+
+            .voltar {
+                font-size: 16px;
+                padding: 11px 20px;
+            }
+
+            .acoes {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- =================================================
+             BOTÃO VOLTAR
+        ================================================== -->
+
+        <header>
+
+            <a href="#" class="voltar" onclick="voltarPagina(event)">
+                ← Voltar
+            </a>
+
+        </header>
+
+
+        <!-- =================================================
+             TÍTULO
+        ================================================== -->
+
+        <h1 class="titulo">
+            Painel de Médias Escolares
+        </h1>
+
+
+        <!-- =================================================
+             INDICADORES
+        ================================================== -->
+
+        <section class="indicadores">
+
+            <div class="card card-media">
+
+                <div class="card-titulo">
+                    Média da Turma
+                </div>
+
+                <div
+                    class="card-numero"
+                    id="mediaTurma"
+                >
+                    0,0
+                </div>
+
+            </div>
+
+
+            <div class="card card-aprovados">
+
+                <div class="card-titulo">
+                    Alunos Aprovados
+                </div>
+
+                <div
+                    class="card-numero"
+                    id="alunosAprovados"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="card card-recuperacao">
+
+                <div class="card-titulo">
+                    Em Recuperação
+                </div>
+
+                <div
+                    class="card-numero"
+                    id="alunosRecuperacao"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="card card-premio">
+
+                <div class="card-titulo">
+                    Prêmio de Mérito
+                </div>
+
+                <div
+                    class="card-numero"
+                    id="premios"
+                >
+                    0
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ADICIONAR ALUNO
+        ================================================== -->
+
+        <section class="adicionar-area">
+
+            <button
+                class="botao-adicionar"
+                id="btnAdicionar"
+                onclick="abrirFormulario()"
+            >
+                + Adicionar Novo Aluno
+            </button>
+
+
+            <div
+                class="formulario"
+                id="formulario"
+            >
+
+                <h2 id="tituloFormulario">
+                    Cadastro de Novo Aluno
+                </h2>
+
+
+                <form id="formAluno">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="nome">
+                                Nome do aluno
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome"
+                                placeholder="Digite o nome"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo">
+
+                            <label for="portugues">
+                                Português
+                            </label>
+
+                            <input
+                                type="number"
+                                id="portugues"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                placeholder="0 a 10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo">
+
+                            <label for="matematica">
+                                Matemática
+                            </label>
+
+                            <input
+                                type="number"
+                                id="matematica"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                placeholder="0 a 10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo">
+
+                            <label for="ciencias">
+                                Ciências
+                            </label>
+
+                            <input
+                                type="number"
+                                id="ciencias"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                placeholder="0 a 10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo">
+
+                            <label for="historia">
+                                História
+                            </label>
+
+                            <input
+                                type="number"
+                                id="historia"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                placeholder="0 a 10"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="mensagem"
+                        id="mensagem"
+                    ></div>
+
+
+                    <div class="botoes-form">
+
+                        <button
+                            type="submit"
+                            class="btn-salvar"
+                            id="btnSalvar"
+                        >
+                            ✓ Salvar Aluno
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="btn-cancelar"
+                            onclick="fecharFormulario()"
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TABELA
+        ================================================== -->
+
+        <section class="tabela-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Aluno
+                        </th>
+
+                        <th>
+                            Português
+                        </th>
+
+                        <th>
+                            Matemática
+                        </th>
+
+                        <th>
+                            Ciências
+                        </th>
+
+                        <th>
+                            História
+                        </th>
+
+                        <th>
+                            Média
+                        </th>
+
+                        <th>
+                            Situação
+                        </th>
+
+                        <th>
+                            Ações
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="tabelaAlunos"></tbody>
+
+            </table>
+
+        </section>
+
+
+        <div class="rodape">
+            Painel Educacional • Mente Ativa
+        </div>
+
+
+    </main>
+
+
+    <script>
+
+        /* =====================================================
+           BOTÃO VOLTAR
+        ===================================================== */
+
+        function voltarPagina(event) {
+
+            event.preventDefault();
+
+            /*
+             * Como o projeto está usando Flask,
+             * o botão volta para a rota /painel.
+             */
+
+            window.location.href = "/painel";
+
+        }
+
+
+        /* =====================================================
+           LISTA DE ALUNOS
+        ===================================================== */
+
+        const alunos = [
+
+            {
+                nome: "João Silva",
+                portugues: 8.5,
+                matematica: 9.0,
+                ciencias: 7.3,
+                historia: 6.1
+            },
+
+            {
+                nome: "Ana Souza",
+                portugues: 8.5,
+                matematica: 9.0,
+                ciencias: 7.3,
+                historia: 6.1
+            },
+
+            {
+                nome: "Carlos Oliveira",
+                portugues: 8.5,
+                matematica: 9.0,
+                ciencias: 7.3,
+                historia: 6.1
+            }
+
+        ];
+
+
+        /* =====================================================
+           VARIÁVEL DE EDIÇÃO
+        ===================================================== */
+
+        let indiceEditando = null;
+
+
+        /* =====================================================
+           CALCULAR MÉDIA
+        ===================================================== */
+
+        function calcularMedia(aluno) {
+
+            const soma =
+                aluno.portugues +
+                aluno.matematica +
+                aluno.ciencias +
+                aluno.historia;
+
+            return soma / 4;
+
+        }
+
+
+        /* =====================================================
+           SITUAÇÃO
+        ===================================================== */
+
+        function calcularSituacao(aluno) {
+
+            const media = calcularMedia(aluno);
+
+            if (media >= 6) {
+                return "Aprovado";
+            }
+
+            return "Recuperação";
+
+        }
+
+
+        /* =====================================================
+           ABRIR FORMULÁRIO
+        ===================================================== */
+
+        function abrirFormulario() {
+
+            indiceEditando = null;
+
+            document.getElementById(
+                "tituloFormulario"
+            ).textContent =
+                "Cadastro de Novo Aluno";
+
+            document.getElementById(
+                "btnSalvar"
+            ).textContent =
+                "✓ Salvar Aluno";
+
+
+            document
+                .getElementById("formulario")
+                .classList.add("ativo");
+
+            document
+                .getElementById("btnAdicionar")
+                .style.display = "none";
+
+        }
+
+
+        /* =====================================================
+           FECHAR FORMULÁRIO
+        ===================================================== */
+
+        function fecharFormulario() {
+
+            indiceEditando = null;
+
+            document
+                .getElementById("formulario")
+                .classList.remove("ativo");
+
+            document
+                .getElementById("btnAdicionar")
+                .style.display = "block";
+
+            document
+                .getElementById("formAluno")
+                .reset();
+
+            document.getElementById(
+                "tituloFormulario"
+            ).textContent =
+                "Cadastro de Novo Aluno";
+
+            document.getElementById(
+                "btnSalvar"
+            ).textContent =
+                "✓ Salvar Aluno";
+
+            document.getElementById(
+                "mensagem"
+            ).className =
+                "mensagem";
+
+        }
+
+
+        /* =====================================================
+           EDITAR ALUNO
+        ===================================================== */
+
+        function editarAluno(indice) {
+
+            const aluno = alunos[indice];
+
+            indiceEditando = indice;
+
+
+            document.getElementById("nome").value =
+                aluno.nome;
+
+            document.getElementById("portugues").value =
+                aluno.portugues;
+
+            document.getElementById("matematica").value =
+                aluno.matematica;
+
+            document.getElementById("ciencias").value =
+                aluno.ciencias;
+
+            document.getElementById("historia").value =
+                aluno.historia;
+
+
+            document.getElementById(
+                "tituloFormulario"
+            ).textContent =
+                "Editar Aluno";
+
+
+            document.getElementById(
+                "btnSalvar"
+            ).textContent =
+                "✓ Atualizar Aluno";
+
+
+            document
+                .getElementById("formulario")
+                .classList.add("ativo");
+
+
+            document
+                .getElementById("btnAdicionar")
+                .style.display = "none";
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        /* =====================================================
+           EXCLUIR ALUNO
+        ===================================================== */
+
+        function excluirAluno(indice) {
+
+            const aluno = alunos[indice];
+
+
+            const confirmar = confirm(
+                "Deseja realmente excluir o aluno " +
+                aluno.nome +
+                "?"
+            );
+
+
+            if (!confirmar) {
+                return;
+            }
+
+
+            alunos.splice(indice, 1);
+
+
+            mostrarAlunos();
+
+
+            alert(
+                "Aluno excluído com sucesso!"
+            );
+
+        }
+
+
+        /* =====================================================
+           MOSTRAR ALUNOS
+        ===================================================== */
+
+        function mostrarAlunos() {
+
+            const tabela =
+                document.getElementById(
+                    "tabelaAlunos"
+                );
+
+
+            tabela.innerHTML = "";
+
+
+            alunos.forEach(function(aluno, indice) {
+
+                const media =
+                    calcularMedia(aluno);
+
+                const situacao =
+                    calcularSituacao(aluno);
+
+
+                const classeSituacao =
+                    situacao === "Aprovado"
+                        ? "aprovado"
+                        : "recuperacao";
+
+
+                const linha =
+                    document.createElement("tr");
+
+
+                linha.innerHTML = `
+
+                    <td class="nome-aluno">
+                        ${aluno.nome}
+                    </td>
+
+                    <td>
+                        ${aluno.portugues
+                            .toFixed(1)
+                            .replace(".", ",")}
+                    </td>
+
+                    <td>
+                        ${aluno.matematica
+                            .toFixed(1)
+                            .replace(".", ",")}
+                    </td>
+
+                    <td>
+                        ${aluno.ciencias
+                            .toFixed(1)
+                            .replace(".", ",")}
+                    </td>
+
+                    <td>
+                        ${aluno.historia
+                            .toFixed(1)
+                            .replace(".", ",")}
+                    </td>
+
+                    <td class="media">
+                        ${media
+                            .toFixed(1)
+                            .replace(".", ",")}
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="situacao ${classeSituacao}"
+                        >
+
+                            <span class="estrela">
+                                ★
+                            </span>
+
+                            ${situacao}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="acoes">
+
+                            <button
+                                class="btn-editar"
+                                onclick="editarAluno(${indice})"
+                            >
+                                ✏ Editar
+                            </button>
+
+                            <button
+                                class="btn-excluir"
+                                onclick="excluirAluno(${indice})"
+                            >
+                                🗑 Excluir
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                `;
+
+
+                tabela.appendChild(linha);
+
+            });
+
+
+            atualizarIndicadores();
+
+        }
+
+
+        /* =====================================================
+           ATUALIZAR INDICADORES
+        ===================================================== */
+
+        function atualizarIndicadores() {
+
+            if (alunos.length === 0) {
+
+                document.getElementById(
+                    "mediaTurma"
+                ).textContent = "0,0";
+
+                document.getElementById(
+                    "alunosAprovados"
+                ).textContent = "0";
+
+                document.getElementById(
+                    "alunosRecuperacao"
+                ).textContent = "0";
+
+                document.getElementById(
+                    "premios"
+                ).textContent = "0";
+
+                return;
+            }
+
+
+            let aprovados = 0;
+
+            let recuperacao = 0;
+
+            let somaMedias = 0;
+
+            let premios = 0;
+
+
+            alunos.forEach(function(aluno) {
+
+                const media =
+                    calcularMedia(aluno);
+
+                const situacao =
+                    calcularSituacao(aluno);
+
+
+                somaMedias += media;
+
+
+                if (situacao === "Aprovado") {
+                    aprovados++;
+                }
+
+
+                if (situacao === "Recuperação") {
+                    recuperacao++;
+                }
+
+
+                if (media >= 9) {
+                    premios++;
+                }
+
+            });
+
+
+            const mediaGeral =
+                somaMedias / alunos.length;
+
+
+            document.getElementById(
+                "mediaTurma"
+            ).textContent =
+                mediaGeral
+                    .toFixed(1)
+                    .replace(".", ",");
+
+
+            document.getElementById(
+                "alunosAprovados"
+            ).textContent =
+                aprovados;
+
+
+            document.getElementById(
+                "alunosRecuperacao"
+            ).textContent =
+                recuperacao;
+
+
+            document.getElementById(
+                "premios"
+            ).textContent =
+                premios;
+
+        }
+
+
+        /* =====================================================
+           SALVAR / EDITAR ALUNO
+        ===================================================== */
+
+        document
+            .getElementById("formAluno")
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const nome =
+                        document
+                            .getElementById("nome")
+                            .value
+                            .trim();
+
+
+                    const portugues =
+                        parseFloat(
+                            document
+                                .getElementById("portugues")
+                                .value
+                        );
+
+
+                    const matematica =
+                        parseFloat(
+                            document
+                                .getElementById("matematica")
+                                .value
+                        );
+
+
+                    const ciencias =
+                        parseFloat(
+                            document
+                                .getElementById("ciencias")
+                                .value
+                        );
+
+
+                    const historia =
+                        parseFloat(
+                            document
+                                .getElementById("historia")
+                                .value
+                        );
+
+
+                    const mensagem =
+                        document.getElementById(
+                            "mensagem"
+                        );
+
+
+                    const notas = [
+                        portugues,
+                        matematica,
+                        ciencias,
+                        historia
+                    ];
+
+
+                    const notasValidas =
+                        notas.every(
+                            function(nota) {
+
+                                return (
+                                    !isNaN(nota) &&
+                                    nota >= 0 &&
+                                    nota <= 10
+                                );
+
+                            }
+                        );
+
+
+                    if (!nome) {
+
+                        mensagem.textContent =
+                            "Digite o nome do aluno.";
+
+                        mensagem.className =
+                            "mensagem erro";
+
+                        return;
+                    }
+
+
+                    if (!notasValidas) {
+
+                        mensagem.textContent =
+                            "As notas devem estar entre 0 e 10.";
+
+                        mensagem.className =
+                            "mensagem erro";
+
+                        return;
+                    }
+
+
+                    const alunoAtualizado = {
+
+                        nome: nome,
+
+                        portugues: portugues,
+
+                        matematica: matematica,
+
+                        ciencias: ciencias,
+
+                        historia: historia
+
+                    };
+
+
+                    /* ==========================
+                       EDITAR ALUNO EXISTENTE
+                    ========================== */
+
+                    if (indiceEditando !== null) {
+
+                        alunos[indiceEditando] =
+                            alunoAtualizado;
+
+
+                        mostrarAlunos();
+
+
+                        mensagem.textContent =
+                            "Aluno atualizado com sucesso!";
+
+                        mensagem.className =
+                            "mensagem sucesso";
+
+
+                        setTimeout(
+                            function() {
+
+                                fecharFormulario();
+
+                            },
+                            1000
+                        );
+
+
+                        return;
+                    }
+
+
+                    /* ==========================
+                       ADICIONAR NOVO ALUNO
+                    ========================== */
+
+                    alunos.push(
+                        alunoAtualizado
+                    );
+
+
+                    mostrarAlunos();
+
+
+                    mensagem.textContent =
+                        "Aluno cadastrado com sucesso!";
+
+                    mensagem.className =
+                        "mensagem sucesso";
+
+
+                    setTimeout(
+                        function() {
+
+                            fecharFormulario();
+
+                        },
+                        1000
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           INICIAR SISTEMA
+        ===================================================== */
+
+        mostrarAlunos();
+
+    </script>
+
+</body>
+
+</html>

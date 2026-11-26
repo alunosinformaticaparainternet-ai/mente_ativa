@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plano de Ensino - História</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            padding: 40px;
+        }
+
+        /* CABEÇALHO */
+
+        .cabecalho {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .voltar {
+            width: 55px;
+            height: 55px;
+
+            border-radius: 50%;
+
+            background: #0757c9;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 35px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .voltar:hover {
+            background: #0647a5;
+            transform: scale(1.08);
+        }
+
+        .titulo h1 {
+            color: #0757c9;
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+
+        .titulo p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* IDENTIFICAÇÃO */
+
+        .identificacao {
+            background: linear-gradient(135deg, #086ee5, #0649b4);
+
+            border: 5px solid #1685f5;
+
+            border-radius: 30px;
+
+            padding: 30px;
+
+            color: white;
+
+            box-shadow:
+                0 8px 20px rgba(0, 77, 170, 0.20);
+
+            margin-bottom: 25px;
+        }
+
+        .identificacao h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .informacoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* FORMULÁRIO */
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        .campo label {
+            display: block;
+
+            color: #0757c9;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+        .campo input,
+        .campo textarea,
+        .campo select {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: 2px solid #c9d9eb;
+
+            border-radius: 12px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        .campo input:focus,
+        .campo textarea:focus,
+        .campo select:focus {
+
+            border-color: #1685f5;
+
+            box-shadow:
+                0 0 5px rgba(22, 133, 245, 0.25);
+        }
+
+        .campo textarea {
+
+            height: 150px;
+
+            resize: vertical;
+        }
+
+        /* CARTÃO DO FORMULÁRIO */
+
+        .formulario {
+
+            background: #f5f8fc;
+
+            border: 3px solid #1685f5;
+
+            border-radius: 30px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 8px 20px rgba(0, 77, 170, 0.10);
+        }
+
+        .formulario h2 {
+
+            color: #0757c9;
+
+            font-size: 28px;
+
+            margin-bottom: 25px;
+        }
+
+        /* BOTÕES */
+
+        .botoes {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 30px;
+        }
+
+        .btn {
+
+            border: none;
+
+            padding: 16px 35px;
+
+            border-radius: 12px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn-salvar {
+
+            background: #0757c9;
+
+            color: white;
+        }
+
+        .btn-salvar:hover {
+
+            background: #063f91;
+
+            transform: translateY(-2px);
+        }
+
+        .btn-limpar {
+
+            background: #777;
+
+            color: white;
+        }
+
+        .btn-limpar:hover {
+
+            background: #555;
+        }
+
+        /* MENSAGEM */
+
+        .mensagem {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: #d9f5e1;
+
+            color: #16733b;
+
+            text-align: center;
+
+            font-weight: bold;
+        }
+
+        .mensagem.mostrar {
+            display: block;
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .titulo h1 {
+                font-size: 28px;
+            }
+
+            .titulo p {
+                font-size: 15px;
+            }
+
+            .voltar {
+                width: 45px;
+                height: 45px;
+                font-size: 28px;
+            }
+
+            .informacoes {
+                grid-template-columns: 1fr;
+            }
+
+            .identificacao,
+            .formulario {
+                border-radius: 22px;
+                padding: 22px;
+            }
+
+            .botoes {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div
+            class="voltar"
+            onclick="history.back()">
+
+            ‹
+
+        </div>
+
+        <div class="titulo">
+
+            <h1>
+                Plano de Ensino
+            </h1>
+
+            <p>
+                História
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <!-- IDENTIFICAÇÃO -->
+
+        <section class="identificacao">
+
+            <h2>
+                História
+            </h2>
+
+            <div class="informacoes">
+
+                <div>
+
+                    <strong>
+                        Disciplina:
+                    </strong>
+
+                    <br>
+
+                    História
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Professor:
+                    </strong>
+
+                    <br>
+
+                    <span id="professorExibido">
+                        Preencha abaixo
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO -->
+
+        <section class="formulario">
+
+            <h2>
+                Criar Plano de Ensino
+            </h2>
+
+
+            <!-- PROFESSOR -->
+
+            <div class="campo">
+
+                <label for="professor">
+                    Professor
+                </label>
+
+                <input
+                    type="text"
+                    id="professor"
+                    placeholder="Digite o nome do professor">
+
+            </div>
+
+
+            <!-- TURMA -->
+
+            <div class="campo">
+
+                <label for="turma">
+                    Turma
+                </label>
+
+                <input
+                    type="text"
+                    id="turma"
+                    placeholder="Ex.: 3º Ano A">
+
+            </div>
+
+
+            <!-- PERÍODO -->
+
+            <div class="campo">
+
+                <label for="periodo">
+                    Período letivo
+                </label>
+
+                <select id="periodo">
+
+                    <option value="">
+                        Selecione o período
+                    </option>
+
+                    <option>
+                        1º Bimestre
+                    </option>
+
+                    <option>
+                        2º Bimestre
+                    </option>
+
+                    <option>
+                        3º Bimestre
+                    </option>
+
+                    <option>
+                        4º Bimestre
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- OBJETIVOS -->
+
+            <div class="campo">
+
+                <label for="objetivos">
+                    Objetivos de aprendizagem
+                </label>
+
+                <textarea
+                    id="objetivos"
+                    placeholder="Digite os objetivos que os alunos deverão alcançar..."></textarea>
+
+            </div>
+
+
+            <!-- CONTEÚDOS -->
+
+            <div class="campo">
+
+                <label for="conteudos">
+                    Conteúdos
+                </label>
+
+                <textarea
+                    id="conteudos"
+                    placeholder="Ex.: interpretação de texto, gramática, produção textual, literatura..."></textarea>
+
+            </div>
+
+
+            <!-- METODOLOGIA -->
+
+            <div class="campo">
+
+                <label for="metodologia">
+                    Metodologia
+                </label>
+
+                <textarea
+                    id="metodologia"
+                    placeholder="Descreva como as aulas serão realizadas..."></textarea>
+
+            </div>
+
+
+            <!-- ATIVIDADES -->
+
+            <div class="campo">
+
+                <label for="atividades">
+                    Atividades planejadas
+                </label>
+
+                <textarea
+                    id="atividades"
+                    placeholder="Digite as atividades, trabalhos, exercícios e projetos..."></textarea>
+
+            </div>
+
+
+            <!-- AVALIAÇÃO -->
+
+            <div class="campo">
+
+                <label for="avaliacao">
+                    Avaliação
+                </label>
+
+                <textarea
+                    id="avaliacao"
+                    placeholder="Descreva como os alunos serão avaliados..."></textarea>
+
+            </div>
+
+
+            <!-- RECURSOS -->
+
+            <div class="campo">
+
+                <label for="recursos">
+                    Recursos didáticos
+                </label>
+
+                <textarea
+                    id="recursos"
+                    placeholder="Ex.: livros, vídeos, computador, quadro, atividades impressas..."></textarea>
+
+            </div>
+
+
+            <!-- OBSERVAÇÕES -->
+
+            <div class="campo">
+
+                <label for="observacoes">
+                    Observações
+                </label>
+
+                <textarea
+                    id="observacoes"
+                    placeholder="Digite outras informações importantes..."></textarea>
+
+            </div>
+
+
+            <!-- BOTÕES -->
+
+            <div class="botoes">
+
+                <button
+                    class="btn btn-salvar"
+                    onclick="salvarPlano()">
+
+                    Salvar Plano de Ensino
+
+                </button>
+
+
+                <button
+                    class="btn btn-limpar"
+                    onclick="limparPlano()">
+
+                    Limpar
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="mensagem"
+                id="mensagem">
+
+                Plano de ensino salvo com sucesso!
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        /* SALVAR PLANO */
+
+        function salvarPlano() {
+
+            const professor =
+                document.getElementById("professor").value;
+
+            const turma =
+                document.getElementById("turma").value;
+
+            const periodo =
+                document.getElementById("periodo").value;
+
+            const objetivos =
+                document.getElementById("objetivos").value;
+
+            const conteudos =
+                document.getElementById("conteudos").value;
+
+            const metodologia =
+                document.getElementById("metodologia").value;
+
+            const atividades =
+                document.getElementById("atividades").value;
+
+            const avaliacao =
+                document.getElementById("avaliacao").value;
+
+            const recursos =
+                document.getElementById("recursos").value;
+
+            const observacoes =
+                document.getElementById("observacoes").value;
+
+
+            /* VERIFICAR CAMPOS PRINCIPAIS */
+
+            if (
+                professor === "" ||
+                turma === "" ||
+                periodo === "" ||
+                objetivos === "" ||
+                conteudos === ""
+            ) {
+
+                alert(
+                    "Preencha pelo menos os campos de professor, turma, período, objetivos e conteúdos."
+                );
+
+                return;
+            }
+
+
+            /* SALVAR NO NAVEGADOR */
+
+            const plano = {
+
+                disciplina: "Português",
+
+                professor: professor,
+
+                turma: turma,
+
+                periodo: periodo,
+
+                objetivos: objetivos,
+
+                conteudos: conteudos,
+
+                metodologia: metodologia,
+
+                atividades: atividades,
+
+                avaliacao: avaliacao,
+
+                recursos: recursos,
+
+                observacoes: observacoes
+
+            };
+
+
+            localStorage.setItem(
+                "planoPortugues",
+                JSON.stringify(plano)
+            );
+
+
+            /* ATUALIZAR PROFESSOR */
+
+            document.getElementById(
+                "professorExibido"
+            ).textContent = professor;
+
+
+            /* MOSTRAR MENSAGEM */
+
+            const mensagem =
+                document.getElementById("mensagem");
+
+            mensagem.classList.add("mostrar");
+
+
+            setTimeout(function() {
+
+                mensagem.classList.remove("mostrar");
+
+            }, 3000);
+
+        }
+
+
+        /* LIMPAR */
+
+        function limparPlano() {
+
+            const confirmar =
+                confirm(
+                    "Deseja realmente limpar o plano de ensino?"
+                );
+
+            if (!confirmar) {
+                return;
+            }
+
+
+            document
+                .querySelectorAll(
+                    ".formulario input, .formulario textarea"
+                )
+                .forEach(function(campo) {
+
+                    campo.value = "";
+
+                });
+
+
+            document.getElementById(
+                "periodo"
+            ).value = "";
+
+
+            document.getElementById(
+                "professorExibido"
+            ).textContent = "Preencha abaixo";
+
+
+            localStorage.removeItem(
+                "planoPortugues"
+            );
+
+        }
+
+
+        /* CARREGAR PLANO SALVO */
+
+        window.onload = function() {
+
+            const planoSalvo =
+                localStorage.getItem(
+                    "planoPortugues"
+                );
+
+
+            if (!planoSalvo) {
+                return;
+            }
+
+
+            const plano =
+                JSON.parse(planoSalvo);
+
+
+            document.getElementById(
+                "professor"
+            ).value = plano.professor || "";
+
+
+            document.getElementById(
+                "turma"
+            ).value = plano.turma || "";
+
+
+            document.getElementById(
+                "periodo"
+            ).value = plano.periodo || "";
+
+
+            document.getElementById(
+                "objetivos"
+            ).value = plano.objetivos || "";
+
+
+            document.getElementById(
+                "conteudos"
+            ).value = plano.conteudos || "";
+
+
+            document.getElementById(
+                "metodologia"
+            ).value = plano.metodologia || "";
+
+
+            document.getElementById(
+                "atividades"
+            ).value = plano.atividades || "";
+
+
+            document.getElementById(
+                "avaliacao"
+            ).value = plano.avaliacao || "";
+
+
+            document.getElementById(
+                "recursos"
+            ).value = plano.recursos || "";
+
+
+            document.getElementById(
+                "observacoes"
+            ).value = plano.observacoes || "";
+
+
+            document.getElementById(
+                "professorExibido"
+            ).textContent =
+                plano.professor || "Preencha abaixo";
+
+        };
+
+    </script>
+
+</body>
+
+</html>
+

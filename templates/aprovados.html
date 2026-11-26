@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mente Ativa - Aprovados e Reprovados</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f7fb;
+            color: #333;
+        }
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
+
+        header {
+            width: 100%;
+            height: 90px;
+
+            background: linear-gradient(
+                135deg,
+                #087cf5,
+                #0752c8
+            );
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 50px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .lado-esquerdo {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           BOTÃO VOLTAR
+        ========================= */
+
+        .voltar {
+            background: rgba(255, 255, 255, 0.15);
+
+            color: white;
+
+            border: 2px solid rgba(255, 255, 255, 0.4);
+
+            padding: 12px 22px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            cursor: pointer;
+        }
+
+        .voltar:hover {
+            background: white;
+            color: #075dcc;
+
+            transform: translateX(-4px);
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        .titulo {
+            color: #075dcc;
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .subtitulo {
+            color: #666;
+            font-size: 17px;
+            margin-top: 8px;
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           BOTÃO ADICIONAR
+        ========================= */
+
+        .area-adicionar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .btn-adicionar {
+            background: linear-gradient(
+                135deg,
+                #087cf5,
+                #0752c8
+            );
+
+            color: white;
+
+            border: none;
+
+            padding: 14px 24px;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 5px 15px rgba(0, 89, 200, 0.20);
+        }
+
+        .btn-adicionar:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 8px 20px rgba(0, 89, 200, 0.30);
+        }
+
+        /* =========================
+           FORMULÁRIO
+        ========================= */
+
+        .formulario {
+            background: white;
+
+            border-radius: 22px;
+
+            padding: 28px;
+
+            margin-bottom: 35px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.10);
+
+            display: none;
+        }
+
+        .formulario.ativo {
+            display: block;
+        }
+
+        .formulario h2 {
+            color: #145fc4;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo label {
+            color: #555;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .campo input {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #d8dfeb;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .campo input:focus {
+            border-color: #087cf5;
+
+            box-shadow:
+                0 0 0 3px rgba(8, 124, 245, 0.10);
+        }
+
+        .botoes-formulario {
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 22px;
+        }
+
+        .btn-salvar {
+            background: #20c75a;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 22px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn-salvar:hover {
+            background: #18ad4d;
+        }
+
+        .btn-cancelar {
+            background: #e9edf3;
+
+            color: #555;
+
+            border: none;
+
+            padding: 12px 22px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           RESUMO
+        ========================= */
+
+        .resumo {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            margin-bottom: 35px;
+        }
+
+        .resumo-card {
+            background: linear-gradient(
+                135deg,
+                #087cf5,
+                #0752c8
+            );
+
+            border-radius: 22px;
+
+            padding: 25px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 20px;
+
+            color: white;
+
+            box-shadow:
+                0 8px 20px rgba(0, 89, 200, 0.25);
+
+            border: 4px solid #168cff;
+        }
+
+        .icone {
+            width: 65px;
+            height: 65px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.15);
+        }
+
+        .resumo-info h2 {
+            font-size: 30px;
+        }
+
+        .resumo-info p {
+            font-size: 14px;
+
+            opacity: 0.9;
+
+            margin-top: 4px;
+        }
+
+        /* =========================
+           LISTAS
+        ========================= */
+
+        .listas {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 30px;
+        }
+
+        .box {
+            background: white;
+
+            border-radius: 22px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .box-titulo {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 22px;
+        }
+
+        .simbolo {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .aprovados .simbolo {
+            background: #20c75a;
+        }
+
+        .reprovados .simbolo {
+            background: #f22d2d;
+        }
+
+        .box-titulo h2 {
+            color: #145fc4;
+            font-size: 25px;
+        }
+
+        /* =========================
+           ALUNO
+        ========================= */
+
+        .aluno {
+            padding: 18px;
+
+            margin-bottom: 14px;
+
+            border-radius: 15px;
+
+            background: #f5f8fd;
+
+            border-left: 6px solid #168cff;
+
+            transition: 0.3s;
+        }
+
+        .aluno:hover {
+            transform: translateX(4px);
+
+            background: #edf5ff;
+        }
+
+        .aluno-topo {
+            display: flex;
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+        .aluno-info {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+
+            min-width: 48px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(
+                135deg,
+                #168cff,
+                #0752c8
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .nome {
+            color: #333;
+
+            font-size: 17px;
+
+            font-weight: bold;
+        }
+
+        .identificacao {
+            color: #777;
+
+            font-size: 13px;
+
+            margin-top: 4px;
+        }
+
+        /* =========================
+           MÉDIA
+        ========================= */
+
+        .media {
+            text-align: right;
+        }
+
+        .media strong {
+            display: block;
+
+            color: #145fc4;
+
+            font-size: 21px;
+        }
+
+        .media span {
+            color: #888;
+
+            font-size: 11px;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-block;
+
+            padding: 7px 13px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+        }
+
+        .status-aprovado {
+            color: #087a35;
+
+            background: #c9f7d9;
+        }
+
+        .status-reprovado {
+            color: #b51c1c;
+
+            background: #ffd2d2;
+        }
+
+        /* =========================
+           NOTAS
+        ========================= */
+
+        .notas {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 8px;
+
+            margin-top: 15px;
+        }
+
+        .nota {
+            background: white;
+
+            border-radius: 8px;
+
+            padding: 8px;
+
+            text-align: center;
+
+            border: 1px solid #e3e8f0;
+        }
+
+        .nota small {
+            display: block;
+
+            color: #777;
+
+            font-size: 10px;
+
+            margin-bottom: 3px;
+        }
+
+        .nota strong {
+            color: #145fc4;
+
+            font-size: 14px;
+        }
+
+        /* =========================
+           BOTÕES DO ALUNO
+        ========================= */
+
+        .acoes-aluno {
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 15px;
+        }
+
+        .btn-editar,
+        .btn-excluir {
+            border: none;
+
+            padding: 8px 13px;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn-editar {
+            background: #e4f0ff;
+
+            color: #075dcc;
+        }
+
+        .btn-editar:hover {
+            background: #cfe3ff;
+        }
+
+        .btn-excluir {
+            background: #ffe0e0;
+
+            color: #c62828;
+        }
+
+        .btn-excluir:hover {
+            background: #ffcaca;
+        }
+
+        /* =========================
+           VAZIO
+        ========================= */
+
+        .vazio {
+            color: #888;
+
+            text-align: center;
+
+            padding: 30px 15px;
+
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVIDADE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            .listas {
+                grid-template-columns: 1fr;
+            }
+
+            .resumo {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            header {
+                padding: 0 15px;
+            }
+
+            .lado-esquerdo {
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .voltar {
+                padding: 9px 14px;
+
+                font-size: 14px;
+            }
+
+            .container {
+                width: 94%;
+
+                margin-top: 25px;
+            }
+
+            .titulo {
+                font-size: 29px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .aluno-topo {
+                align-items: flex-start;
+            }
+
+            .notas {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .area-adicionar {
+                justify-content: stretch;
+            }
+
+            .btn-adicionar {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         CABEÇALHO
+    ========================= -->
+
+    <header>
+
+        <div class="lado-esquerdo">
+
+            <a
+                href="#"
+                class="voltar"
+                onclick="voltarParaPainel(event)"
+            >
+                ← Voltar
+            </a>
+
+            <div class="logo">
+                Mente Ativa
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTEÚDO
+    ========================= -->
+
+    <main class="container">
+
+        <h1 class="titulo">
+            Aprovados e Reprovados
+        </h1>
+
+        <p class="subtitulo">
+            Consulte e gerencie os alunos cadastrados no sistema.
+        </p>
+
+
+        <!-- =========================
+             BOTÃO ADICIONAR
+        ========================= -->
+
+        <div class="area-adicionar">
+
+            <button
+                type="button"
+                class="btn-adicionar"
+                onclick="abrirFormulario()"
+            >
+                + Adicionar aluno
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             FORMULÁRIO
+        ========================= -->
+
+        <section
+            class="formulario"
+            id="formulario"
+        >
+
+            <h2 id="tituloFormulario">
+                Adicionar aluno
+            </h2>
+
+            <form
+                id="formAluno"
+                action="/salvar_aluno"
+                method="POST"
+            >
+
+                <input
+                    type="hidden"
+                    id="idAluno"
+                    name="id"
+                >
+
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label>
+                            Nome do aluno
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite o nome"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Português
+                        </label>
+
+                        <input
+                            type="number"
+                            id="portugues"
+                            name="portugues"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                            placeholder="0 a 10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Matemática
+                        </label>
+
+                        <input
+                            type="number"
+                            id="matematica"
+                            name="matematica"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                            placeholder="0 a 10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Ciências
+                        </label>
+
+                        <input
+                            type="number"
+                            id="ciencias"
+                            name="ciencias"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                            placeholder="0 a 10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            História
+                        </label>
+
+                        <input
+                            type="number"
+                            id="historia"
+                            name="historia"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                            placeholder="0 a 10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Geografia
+                        </label>
+
+                        <input
+                            type="number"
+                            id="geografia"
+                            name="geografia"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                            placeholder="0 a 10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            Educação Física
+                        </label>
+
+                        <input
+                            type="number"
+                            id="educacao_fisica"
+                            name="educacao_fisica"
+                            min="0"
+                            max="10"
+                            step="0.1"
+                            placeholder="0 a 10"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="botoes-formulario">
+
+                    <button
+                        type="submit"
+                        class="btn-salvar"
+                        id="btnSalvar"
+                    >
+                        Salvar aluno
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-cancelar"
+                        onclick="fecharFormulario()"
+                    >
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =========================
+             RESUMO
+        ========================= -->
+
+        <section class="resumo">
+
+            <div class="resumo-card">
+
+                <div class="icone">
+                    ✓
+                </div>
+
+                <div class="resumo-info">
+
+                    <h2>
+                        {{ alunos | selectattr("media", "ge", 6) | list | length }}
+                    </h2>
+
+                    <p>
+                        Alunos aprovados
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="resumo-card">
+
+                <div class="icone">
+                    ✕
+                </div>
+
+                <div class="resumo-info">
+
+                    <h2>
+                        {{ alunos | selectattr("media", "lt", 6) | list | length }}
+                    </h2>
+
+                    <p>
+                        Alunos reprovados
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="resumo-card">
+
+                <div class="icone">
+                    ★
+                </div>
+
+                <div class="resumo-info">
+
+                    <h2>
+                        {{ alunos | length }}
+                    </h2>
+
+                    <p>
+                        Total de alunos
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LISTAS
+        ========================= -->
+
+        <section class="listas">
+
+
+            <!-- =========================
+                 APROVADOS
+            ========================= -->
+
+            <div class="box aprovados">
+
+                <div class="box-titulo">
+
+                    <div class="simbolo">
+                        ✓
+                    </div>
+
+                    <h2>
+                        Aprovados
+                    </h2>
+
+                </div>
+
+
+                {% set aprovados = alunos
+                    | selectattr("media", "ge", 6)
+                    | list
+                %}
+
+
+                {% if aprovados %}
+
+                    {% for aluno in aprovados %}
+
+                        <div class="aluno">
+
+                            <div class="aluno-topo">
+
+                                <div class="aluno-info">
+
+                                    <div class="avatar">
+                                        {{ aluno["nome"][0:2].upper() }}
+                                    </div>
+
+                                    <div>
+
+                                        <div class="nome">
+                                            {{ aluno["nome"] }}
+                                        </div>
+
+                                        <div class="identificacao">
+                                            Aluno cadastrado no sistema
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="media">
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["media"]) }}
+                                    </strong>
+
+                                    <span>
+                                        Média final
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <span class="status status-aprovado">
+                                ✓ Aprovado
+                            </span>
+
+
+                            <div class="notas">
+
+                                <div class="nota">
+
+                                    <small>
+                                        Português
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["portugues"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Matemática
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["matematica"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Ciências
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["ciencias"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        História
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["historia"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Geografia
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["geografia"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Educação Física
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["educacao_fisica"]) }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- AÇÕES -->
+
+                            <div class="acoes-aluno">
+
+                                <button
+                                    type="button"
+                                    class="btn-editar"
+                                    onclick="editarAluno(
+                                        { aluno['id'] },
+                                        '{ aluno['nome']|e }',
+                                        { aluno['portugues'] },
+                                        { aluno['matematica'] },
+                                        { aluno['ciencias'] },
+                                        { aluno['historia'] },
+                                        { aluno['geografia'] },
+                                        { aluno['educacao_fisica'] }
+                                    )"
+                                >
+                                    ✎ Editar
+                                </button>
+
+
+                                <form
+                                    action="/excluir_aluno/{{ aluno['id'] }}"
+                                    method="POST"
+                                    onsubmit="return confirmarExclusao('{ aluno['nome']|e }')"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn-excluir"
+                                    >
+                                        🗑 Excluir
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="vazio">
+                        Nenhum aluno aprovado.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =========================
+                 REPROVADOS
+            ========================= -->
+
+            <div class="box reprovados">
+
+                <div class="box-titulo">
+
+                    <div class="simbolo">
+                        ✕
+                    </div>
+
+                    <h2>
+                        Reprovados
+                    </h2>
+
+                </div>
+
+
+                {% set reprovados = alunos
+                    | selectattr("media", "lt", 6)
+                    | list
+                %}
+
+
+                {% if reprovados %}
+
+                    {% for aluno in reprovados %}
+
+                        <div class="aluno">
+
+                            <div class="aluno-topo">
+
+                                <div class="aluno-info">
+
+                                    <div class="avatar">
+                                        {{ aluno["nome"][0:2].upper() }}
+                                    </div>
+
+                                    <div>
+
+                                        <div class="nome">
+                                            {{ aluno["nome"] }}
+                                        </div>
+
+                                        <div class="identificacao">
+                                            Aluno cadastrado no sistema
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="media">
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["media"]) }}
+                                    </strong>
+
+                                    <span>
+                                        Média final
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <span class="status status-reprovado">
+                                ✕ Reprovado
+                            </span>
+
+
+                            <div class="notas">
+
+                                <div class="nota">
+
+                                    <small>
+                                        Português
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["portugues"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Matemática
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["matematica"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Ciências
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["ciencias"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        História
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["historia"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Geografia
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["geografia"]) }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="nota">
+
+                                    <small>
+                                        Educação Física
+                                    </small>
+
+                                    <strong>
+                                        {{ "%.1f"|format(aluno["educacao_fisica"]) }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- AÇÕES -->
+
+                            <div class="acoes-aluno">
+
+                                <button
+                                    type="button"
+                                    class="btn-editar"
+                                    onclick="editarAluno(
+                                        {{ aluno['id'] }},
+                                        '{{ aluno['nome']|e }}',
+                                        {{ aluno['portugues'] }},
+                                        {{ aluno['matematica'] }},
+                                        {{ aluno['ciencias'] }},
+                                        {{ aluno['historia'] }},
+                                        {{ aluno['geografia'] }},
+                                        {{ aluno['educacao_fisica'] }}
+                                    )"
+                                >
+                                    ✎ Editar
+                                </button>
+
+
+                                <form
+                                    action="/excluir_aluno/{{ aluno['id'] }}"
+                                    method="POST"
+                                    onsubmit="return confirmarExclusao('{{ aluno['nome']|e }}')"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn-excluir"
+                                    >
+                                        🗑 Excluir
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="vazio">
+                        Nenhum aluno reprovado.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        // ================================================
+        // VOLTAR PARA O PAINEL
+        // ================================================
+
+        function voltarParaPainel(event) {
+
+            event.preventDefault();
+
+            window.location.href = "/painel";
+
+        }
+
+
+        // ================================================
+        // ABRIR FORMULÁRIO
+        // ================================================
+
+        function abrirFormulario() {
+
+            const formulario =
+                document.getElementById("formulario");
+
+            formulario.classList.add("ativo");
+
+            document.getElementById("tituloFormulario")
+                .innerText = "Adicionar aluno";
+
+            document.getElementById("btnSalvar")
+                .innerText = "Salvar aluno";
+
+            document.getElementById("formAluno")
+                .action = "/salvar_aluno";
+
+            document.getElementById("idAluno")
+                .value = "";
+
+            document.getElementById("formAluno")
+                .reset();
+
+            formulario.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+
+        // ================================================
+        // FECHAR FORMULÁRIO
+        // ================================================
+
+        function fecharFormulario() {
+
+            const formulario =
+                document.getElementById("formulario");
+
+            formulario.classList.remove("ativo");
+
+            document.getElementById("formAluno")
+                .reset();
+
+            document.getElementById("idAluno")
+                .value = "";
+
+        }
+
+
+        // ================================================
+        // EDITAR ALUNO
+        // ================================================
+
+        function editarAluno(
+            id,
+            nome,
+            portugues,
+            matematica,
+            ciencias,
+            historia,
+            geografia,
+            educacaoFisica
+        ) {
+
+            const formulario =
+                document.getElementById("formulario");
+
+            formulario.classList.add("ativo");
+
+
+            document.getElementById("tituloFormulario")
+                .innerText = "Editar aluno";
+
+
+            document.getElementById("btnSalvar")
+                .innerText = "Salvar alterações";
+
+
+            document.getElementById("formAluno")
+                .action = "/editar_aluno/" + id;
+
+
+            document.getElementById("idAluno")
+                .value = id;
+
+
+            document.getElementById("nome")
+                .value = nome;
+
+
+            document.getElementById("portugues")
+                .value = portugues;
+
+
+            document.getElementById("matematica")
+                .value = matematica;
+
+
+            document.getElementById("ciencias")
+                .value = ciencias;
+
+
+            document.getElementById("historia")
+                .value = historia;
+
+
+            document.getElementById("geografia")
+                .value = geografia;
+
+
+            document.getElementById("educacao_fisica")
+                .value = educacaoFisica;
+
+
+            formulario.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+
+        // ================================================
+        // CONFIRMAR EXCLUSÃO
+        // ================================================
+
+        function confirmarExclusao(nome) {
+
+            return confirm(
+                "Tem certeza que deseja excluir o aluno " +
+                nome +
+                "?"
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

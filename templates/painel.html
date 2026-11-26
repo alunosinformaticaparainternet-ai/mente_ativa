@@ -1,0 +1,1198 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mente Ativa - Painel</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+
+        /* =====================================================
+           BOTÃO SAIR
+        ===================================================== */
+
+        .botao-sair {
+            position: fixed;
+
+            top: 20px;
+            left: 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            min-width: 95px;
+            height: 42px;
+
+            padding: 0 16px;
+
+            border-radius: 25px;
+
+            background: linear-gradient(135deg, #087cf5, #0752c8);
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px rgba(0, 87, 201, 0.25);
+
+            transition: 0.3s;
+
+            z-index: 9999;
+        }
+
+        .botao-sair:hover {
+            background: linear-gradient(135deg, #0752c8, #0647a5);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px rgba(0, 87, 201, 0.35);
+        }
+
+        .botao-sair span:first-child {
+            font-size: 19px;
+        }
+
+
+        /* =====================================================
+           PAINEL PRINCIPAL
+        ===================================================== */
+
+        .painel {
+            width: 100%;
+            max-width: 1300px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+
+        /* =====================================================
+           CARTÃO - DIMINUÍDO
+        ===================================================== */
+
+        .cartao {
+            height: 245px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+
+            border: 11px solid #1688f5;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #086bd7 0%,
+                    #064bb2 100%
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+            text-decoration: none;
+
+            box-shadow:
+                0 8px 20px rgba(0, 75, 170, 0.08);
+        }
+
+
+        .cartao:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 15px 30px rgba(0, 80, 180, 0.20);
+        }
+
+
+        /* =====================================================
+           CÍRCULO ATRÁS DO ÍCONE
+        ===================================================== */
+
+        .area-icone {
+            width: 175px;
+            height: 175px;
+
+            flex-shrink: 0;
+
+            margin-left: 20px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0, 49, 132, 0.65);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =====================================================
+           ÍCONE
+        ===================================================== */
+
+        .icone {
+            width: 125px;
+            height: 125px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 90px;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           ÍCONE DE NOTAS
+        ===================================================== */
+
+        .icone-notas {
+            background: #ffffff;
+
+            width: 110px;
+            height: 140px;
+
+            border-radius: 10px;
+
+            position: relative;
+
+            color: #1473dc;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .icone-notas::before {
+            content: "";
+
+            position: absolute;
+
+            top: 17px;
+            left: 17px;
+
+            width: 55px;
+            height: 7px;
+
+            border-radius: 10px;
+
+            background: #8fc7f7;
+
+            box-shadow:
+                0 23px 0 #8fc7f7,
+                0 46px 0 #8fc7f7,
+                0 69px 0 #8fc7f7;
+        }
+
+
+        .nota-a {
+            position: absolute;
+
+            right: 8px;
+            top: 15px;
+
+            width: 42px;
+            height: 42px;
+
+            border: 4px solid #1473dc;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+
+            font-size: 20px;
+        }
+
+
+        .grafico {
+            position: absolute;
+
+            right: 10px;
+            bottom: 14px;
+
+            display: flex;
+
+            align-items: end;
+
+            gap: 4px;
+        }
+
+
+        .grafico span {
+            display: block;
+
+            width: 11px;
+
+            background: #1473dc;
+
+            border-radius: 4px 4px 0 0;
+        }
+
+
+        .grafico span:nth-child(1) {
+            height: 20px;
+        }
+
+
+        .grafico span:nth-child(2) {
+            height: 32px;
+        }
+
+
+        .grafico span:nth-child(3) {
+            height: 46px;
+        }
+
+
+        /* =====================================================
+           APROVADO / REPROVADO
+        ===================================================== */
+
+        .status-icons {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .status {
+            width: 88px;
+            height: 88px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            font-size: 48px;
+
+            border:
+                5px solid rgba(255,255,255,0.25);
+        }
+
+
+        .status-aprovado {
+            background: #20d63d;
+
+            box-shadow:
+                0 5px 10px rgba(0,0,0,0.12);
+        }
+
+
+        .status-reprovado {
+            background: #f52d27;
+
+            margin-left: -10px;
+
+            box-shadow:
+                0 5px 10px rgba(0,0,0,0.12);
+        }
+
+
+        /* =====================================================
+           ÍCONE ANOTAÇÕES
+        ===================================================== */
+
+        .anotacao {
+            width: 120px;
+            height: 140px;
+
+            background: white;
+
+            border-radius: 9px;
+
+            position: relative;
+        }
+
+
+        .anotacao-linha {
+            position: absolute;
+
+            left: 19px;
+            right: 17px;
+
+            height: 6px;
+
+            border-radius: 10px;
+
+            background: #1674db;
+        }
+
+
+        .anotacao-linha:nth-child(1) {
+            top: 26px;
+        }
+
+
+        .anotacao-linha:nth-child(2) {
+            top: 48px;
+        }
+
+
+        .anotacao-linha:nth-child(3) {
+            top: 70px;
+
+            width: 60px;
+        }
+
+
+        .anotacao-linha:nth-child(4) {
+            top: 92px;
+
+            width: 45px;
+        }
+
+
+        .lapis {
+            position: absolute;
+
+            width: 25px;
+            height: 85px;
+
+            background: #74c5fa;
+
+            right: -17px;
+            bottom: -8px;
+
+            transform: rotate(42deg);
+
+            border-radius: 5px;
+
+            border: 3px solid #1265bd;
+        }
+
+
+        .lapis::after {
+            content: "";
+
+            position: absolute;
+
+            bottom: -13px;
+            left: 3px;
+
+            border-left: 8px solid transparent;
+
+            border-right: 8px solid transparent;
+
+            border-top: 15px solid #e4e4e4;
+        }
+
+
+        /* =====================================================
+           ÍCONE PLANOS DE ENSINO
+        ===================================================== */
+
+        .livros {
+            position: relative;
+
+            width: 135px;
+            height: 130px;
+        }
+
+
+        .livro {
+            position: absolute;
+
+            left: 4px;
+
+            width: 120px;
+            height: 38px;
+
+            border-radius: 8px;
+
+            background: #58b9fa;
+
+            border: 3px solid #1266bf;
+
+            transform: skewX(-10deg);
+        }
+
+
+        .livro-1 {
+            bottom: 9px;
+        }
+
+
+        .livro-2 {
+            bottom: 39px;
+
+            left: 10px;
+        }
+
+
+        .livro-3 {
+            bottom: 69px;
+
+            left: 17px;
+
+            background: #1689e8;
+        }
+
+
+        .chapeu {
+            position: absolute;
+
+            width: 105px;
+            height: 47px;
+
+            background: #1488e8;
+
+            top: 0;
+            left: 16px;
+
+            transform:
+                perspective(100px)
+                rotateX(15deg)
+                rotate(-2deg);
+
+            clip-path: polygon(
+                50% 0%,
+                100% 50%,
+                50% 100%,
+                0% 50%
+            );
+
+            border: 3px solid #075db5;
+        }
+
+
+        .borla {
+            position: absolute;
+
+            width: 7px;
+            height: 55px;
+
+            background: white;
+
+            right: 22px;
+            top: 21px;
+
+            transform: rotate(5deg);
+        }
+
+
+        .borla::after {
+            content: "";
+
+            position: absolute;
+
+            width: 17px;
+            height: 17px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            bottom: -9px;
+
+            left: -5px;
+        }
+
+
+        /* =====================================================
+           TEXTO
+        ===================================================== */
+
+        .conteudo {
+            flex: 1;
+
+            padding-left: 20px;
+            padding-right: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .texto {
+            color: white;
+
+            font-size: 42px;
+
+            font-weight: 700;
+
+            line-height: 1.18;
+
+            letter-spacing: -1px;
+
+            max-width: 350px;
+        }
+
+
+        /* =====================================================
+           LINHA AZUL
+        ===================================================== */
+
+        .linha-destaque {
+            width: 125px;
+            height: 7px;
+
+            border-radius: 10px;
+
+            background: #25c5f7;
+
+            margin-top: 22px;
+        }
+
+
+        /* =====================================================
+           SETA
+        ===================================================== */
+
+        .seta {
+            width: 60px;
+
+            flex-shrink: 0;
+
+            margin-right: 18px;
+
+            color: white;
+
+            font-size: 62px;
+
+            font-weight: 200;
+
+            line-height: 1;
+
+            text-align: center;
+        }
+
+
+        .cartao-1 .texto {
+            max-width: 320px;
+        }
+
+
+        .cartao-2 .texto {
+            max-width: 350px;
+        }
+
+
+        .cartao-3 .texto {
+            max-width: 320px;
+        }
+
+
+        .cartao-4 .texto {
+            max-width: 300px;
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .painel {
+                gap: 20px;
+            }
+
+            .cartao {
+                height: 220px;
+
+                border-radius: 27px;
+
+                border-width: 9px;
+            }
+
+            .area-icone {
+                width: 160px;
+                height: 160px;
+
+                margin-left: 15px;
+            }
+
+            .icone-notas {
+                transform: scale(0.70);
+            }
+
+            .status {
+                transform: scale(0.70);
+            }
+
+            .anotacao {
+                transform: scale(0.70);
+            }
+
+            .livros {
+                transform: scale(0.70);
+            }
+
+            .texto {
+                font-size: 34px;
+            }
+
+            .seta {
+                font-size: 50px;
+
+                margin-right: 10px;
+            }
+        }
+
+
+        /* =====================================================
+           CELULAR
+        ===================================================== */
+
+        @media (max-width: 750px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .painel {
+                grid-template-columns: 1fr;
+
+                gap: 15px;
+            }
+
+            .cartao {
+                height: 200px;
+
+                border-radius: 25px;
+
+                border-width: 8px;
+            }
+
+            .area-icone {
+                width: 140px;
+                height: 140px;
+
+                margin-left: 10px;
+            }
+
+            .icone-notas {
+                transform: scale(0.65);
+            }
+
+            .status {
+                width: 70px;
+                height: 70px;
+
+                font-size: 36px;
+            }
+
+            .anotacao {
+                transform: scale(0.65);
+            }
+
+            .livros {
+                transform: scale(0.65);
+            }
+
+            .texto {
+                font-size: 27px;
+
+                letter-spacing: -0.5px;
+            }
+
+            .linha-destaque {
+                width: 100px;
+
+                height: 6px;
+
+                margin-top: 15px;
+            }
+
+            .seta {
+                font-size: 44px;
+
+                margin-right: 5px;
+            }
+
+            .conteudo {
+                padding-left: 10px;
+
+                padding-right: 3px;
+            }
+
+            /* BOTÃO SAIR NO CELULAR */
+
+            .botao-sair {
+                top: 12px;
+
+                left: 15px;
+
+                min-width: 85px;
+
+                height: 38px;
+
+                padding: 0 12px;
+
+                font-size: 13px;
+            }
+
+            .botao-sair span:first-child {
+                font-size: 17px;
+            }
+        }
+
+
+        /* =====================================================
+           CELULAR PEQUENO
+        ===================================================== */
+
+        @media (max-width: 450px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .cartao {
+                height: 175px;
+
+                border-radius: 21px;
+
+                border-width: 7px;
+            }
+
+            .area-icone {
+                width: 115px;
+                height: 115px;
+
+                margin-left: 6px;
+            }
+
+            .icone-notas {
+                transform: scale(0.55);
+            }
+
+            .status {
+                width: 58px;
+                height: 58px;
+
+                font-size: 29px;
+            }
+
+            .anotacao {
+                transform: scale(0.55);
+            }
+
+            .livros {
+                transform: scale(0.55);
+            }
+
+            .texto {
+                font-size: 22px;
+            }
+
+            .linha-destaque {
+                width: 75px;
+
+                height: 5px;
+            }
+
+            .seta {
+                font-size: 35px;
+
+                margin-right: 2px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         BOTÃO SAIR
+    ===================================================== -->
+
+    <a
+        href="idex.html"
+        class="botao-sair"
+        onclick="return confirmarSaida()"
+    >
+
+        <span>↪</span>
+
+        <span>Sair</span>
+
+    </a>
+
+
+    <main class="painel">
+
+
+        <!-- 1 - VER NOTAS E MÉDIA -->
+
+        <a
+            href="medias.html"
+            class="cartao cartao-1"
+        >
+
+            <div class="area-icone">
+
+                <div class="icone-notas">
+
+                    <div class="nota-a">
+                        A+
+                    </div>
+
+                    <div class="grafico">
+
+                        <span></span>
+
+                        <span></span>
+
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <div>
+
+                    <div class="texto">
+
+                        Ver Notas<br>
+                        e Média
+
+                    </div>
+
+                    <div class="linha-destaque"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="seta">
+                ›
+            </div>
+
+        </a>
+
+
+        <!-- 2 - APROVADO / REPROVADO -->
+
+        <a
+            href="aprovados.html"
+            class="cartao cartao-2"
+        >
+
+            <div class="area-icone">
+
+                <div class="status-icons">
+
+                    <div class="status status-aprovado">
+                        ✓
+                    </div>
+
+                    <div class="status status-reprovado">
+                        ×
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <div>
+
+                    <div class="texto">
+
+                        Aprovado |<br>
+                        Reprovado
+
+                    </div>
+
+                    <div class="linha-destaque"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="seta">
+                ›
+            </div>
+
+        </a>
+
+
+        <!-- 3 - CONSULTAR ANOTAÇÕES -->
+
+        <a
+            href="#"
+            class="cartao cartao-3"
+        >
+
+            <div class="area-icone">
+
+                <div class="anotacao">
+
+                    <span class="anotacao-linha"></span>
+
+                    <span class="anotacao-linha"></span>
+
+                    <span class="anotacao-linha"></span>
+
+                    <span class="anotacao-linha"></span>
+
+                    <div class="lapis"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <div>
+
+                    <div class="texto">
+
+                        Consultar<br>
+                        Anotações
+
+                    </div>
+
+                    <div class="linha-destaque"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="seta">
+                ›
+            </div>
+
+        </a>
+
+
+        <!-- 4 - PLANOS DE ENSINO -->
+
+        <a
+            href="planos.html"
+            class="cartao cartao-4"
+        >
+
+            <div class="area-icone">
+
+                <div class="livros">
+
+                    <div class="chapeu"></div>
+
+                    <div class="livro livro-3"></div>
+
+                    <div class="livro livro-2"></div>
+
+                    <div class="livro livro-1"></div>
+
+                    <div class="borla"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <div>
+
+                    <div class="texto">
+
+                        Planos de<br>
+                        Ensino
+
+                    </div>
+
+                    <div class="linha-destaque"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="seta">
+                ›
+            </div>
+
+        </a>
+
+    </main>
+
+
+    <script>
+
+
+        /* =====================================================
+           CONFIRMAR SAÍDA
+        ===================================================== */
+
+        function confirmarSaida() {
+
+            return confirm(
+                "Tem certeza que deseja sair?"
+            );
+
+        }
+
+
+        /* =====================================================
+           NAVEGAÇÃO DOS CARTÕES
+        ===================================================== */
+
+        const cartoes =
+            document.querySelectorAll(".cartao");
+
+
+        cartoes.forEach(function(cartao) {
+
+            cartao.addEventListener(
+                "click",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const texto =
+                        cartao
+                            .querySelector(".texto")
+                            .innerText;
+
+
+                    if (
+                        texto.includes("Ver Notas")
+                    ) {
+
+                        window.location.replace(
+                            "/medias"
+                        );
+
+                    }
+
+
+                    if (
+                        texto.includes("Aprovado")
+                    ) {
+
+                        window.location.replace(
+                            "/aprovados"
+                        );
+
+                    }
+
+
+                    if (
+                        texto.includes("Consultar")
+                    ) {
+
+                        window.location.replace(
+                            "/anotacoes"
+                        );
+
+                    }
+
+                    else if (
+                        texto.includes("Planos")
+                    ) {
+
+                        window.location.replace(
+                            "/planos"
+                        );
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

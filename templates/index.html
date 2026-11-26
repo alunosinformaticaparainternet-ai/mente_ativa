@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mente Ativa - Login</title>
+
+    <style>
+
+        /* ==================================================
+           CONFIGURAÇÕES GERAIS
+        ================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* ==================================================
+           TELA PRINCIPAL
+        ================================================== */
+
+        .login-container {
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+
+            overflow: hidden;
+        }
+
+
+        /* ==================================================
+           LADO ESQUERDO
+        ================================================== */
+
+        .lado-esquerdo {
+            width: 50%;
+            min-height: 100vh;
+
+            position: relative;
+            overflow: hidden;
+
+            background: linear-gradient(
+                145deg,
+                #23559d 0%,
+                #173f80 45%,
+                #082d67 100%
+            );
+
+            color: white;
+        }
+
+
+        /* Círculo superior */
+
+        .circulo-topo {
+            position: absolute;
+
+            width: 360px;
+            height: 360px;
+
+            top: -180px;
+            left: -180px;
+
+            border-radius: 50%;
+
+            background: #5baef4;
+        }
+
+
+        /* ==================================================
+           CONTEÚDO ESQUERDO
+        ================================================== */
+
+        .conteudo-esquerdo {
+            position: relative;
+            z-index: 5;
+
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            padding-top: 105px;
+        }
+
+
+        /* ==================================================
+           LOGO
+        ================================================== */
+
+        .icone-cerebro {
+            width: 220px;
+            height: 190px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* Círculo da lâmpada */
+
+        .lampada {
+            width: 145px;
+            height: 145px;
+
+            border: 9px solid #55c5ff;
+
+            border-radius: 50%;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* Cérebro */
+
+        .cerebro {
+            width: 92px;
+            height: 82px;
+
+            position: relative;
+
+            border: 7px solid white;
+
+            border-radius: 45% 45% 40% 40%;
+        }
+
+        .cerebro::before {
+            content: "";
+
+            position: absolute;
+
+            width: 5px;
+            height: 70px;
+
+            left: 39px;
+            top: 1px;
+
+            background: white;
+
+            border-radius: 10px;
+        }
+
+        .cerebro::after {
+            content: "〰";
+
+            position: absolute;
+
+            left: 10px;
+            top: 12px;
+
+            color: white;
+
+            font-size: 42px;
+
+            transform: rotate(90deg);
+        }
+
+
+        /* Base da lâmpada */
+
+        .base-lampada {
+            position: absolute;
+
+            bottom: 3px;
+
+            width: 60px;
+            height: 10px;
+
+            border-radius: 10px;
+
+            background: #54c5ff;
+        }
+
+        .base-lampada::after {
+            content: "";
+
+            position: absolute;
+
+            width: 42px;
+            height: 8px;
+
+            top: 15px;
+            left: 9px;
+
+            border-radius: 10px;
+
+            background: #54c5ff;
+        }
+
+
+        /* Raios */
+
+        .raio {
+            position: absolute;
+
+            width: 9px;
+            height: 32px;
+
+            background: #42baff;
+
+            border-radius: 10px;
+        }
+
+        .raio-1 {
+            top: 0;
+            left: 106px;
+        }
+
+        .raio-2 {
+            top: 22px;
+            left: 42px;
+            transform: rotate(-35deg);
+        }
+
+        .raio-3 {
+            top: 78px;
+            left: 10px;
+            transform: rotate(-90deg);
+        }
+
+        .raio-4 {
+            top: 22px;
+            right: 42px;
+            transform: rotate(35deg);
+        }
+
+        .raio-5 {
+            top: 78px;
+            right: 5px;
+            transform: rotate(90deg);
+        }
+
+
+        /* ==================================================
+           NOME
+        ================================================== */
+
+        .logo-nome {
+            text-align: center;
+
+            margin-top: 10px;
+
+            font-size: 70px;
+
+            line-height: 0.9;
+
+            letter-spacing: -4px;
+        }
+
+        .logo-nome .mente {
+            display: block;
+
+            color: white;
+        }
+
+        .logo-nome .ativa {
+            display: block;
+
+            color: #28b3f5;
+        }
+
+
+        /* ==================================================
+           SLOGAN
+        ================================================== */
+
+        .slogan {
+            margin-top: 32px;
+
+            text-align: center;
+
+            font-size: 25px;
+
+            line-height: 1.35;
+
+            color: white;
+        }
+
+
+        /* ==================================================
+           BENEFÍCIOS
+        ================================================== */
+
+        .beneficios {
+            width: 76%;
+
+            margin-top: 48px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+        }
+
+        .beneficio {
+            width: 33%;
+
+            text-align: center;
+        }
+
+        .beneficio-icone {
+            color: #61c5ff;
+
+            font-size: 38px;
+
+            margin-bottom: 10px;
+        }
+
+        .beneficio p {
+            color: white;
+
+            font-size: 17px;
+
+            line-height: 1.35;
+        }
+
+        .linha {
+            width: 1px;
+
+            height: 85px;
+
+            background: rgba(110, 195, 255, 0.5);
+        }
+
+
+        /* ==================================================
+           FRASE INFERIOR
+        ================================================== */
+
+        .frase-final {
+            position: absolute;
+
+            left: 17%;
+            bottom: 100px;
+
+            color: #78caff;
+
+            font-family: cursive;
+
+            font-size: 27px;
+
+            font-style: italic;
+
+            line-height: 1.15;
+
+            transform: rotate(-6deg);
+        }
+
+        .linha-final {
+            position: absolute;
+
+            left: 22%;
+            bottom: 78px;
+
+            width: 140px;
+            height: 3px;
+
+            background: #78caff;
+
+            transform: rotate(-10deg);
+        }
+
+
+        /* ==================================================
+           FORMAS INFERIORES
+        ================================================== */
+
+        .forma-baixo {
+            position: absolute;
+
+            width: 750px;
+            height: 350px;
+
+            left: -250px;
+            bottom: -280px;
+
+            border-radius: 50%;
+
+            background: #205eaa;
+
+            transform: rotate(15deg);
+        }
+
+        .forma-baixo::after {
+            content: "";
+
+            position: absolute;
+
+            width: 700px;
+            height: 300px;
+
+            left: 470px;
+            top: -80px;
+
+            border-radius: 50%;
+
+            background: #398ce0;
+        }
+
+
+        /* ==================================================
+           LADO DIREITO
+        ================================================== */
+
+        .lado-direito {
+            width: 50%;
+            min-height: 100vh;
+
+            position: relative;
+
+            background: #ffffff;
+        }
+
+
+        /* ==================================================
+           CADASTRO
+        ================================================== */
+
+        .cadastro {
+            position: absolute;
+
+            top: 55px;
+            right: 75px;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: flex-end;
+
+            gap: 8px;
+        }
+
+        .cadastro p {
+            color: #7589ac;
+
+            font-size: 17px;
+        }
+
+        .cadastro a {
+            color: #0863d5;
+
+            text-decoration: none;
+
+            font-size: 19px;
+
+            font-weight: bold;
+        }
+
+        .seta-cadastro {
+            font-size: 30px;
+
+            margin-left: 8px;
+
+            font-weight: normal;
+        }
+
+
+        /* ==================================================
+           ÁREA DO FORMULÁRIO
+        ================================================== */
+
+        .form-area {
+            width: 78%;
+            max-width: 610px;
+
+            margin: 0 auto;
+
+            padding-top: 190px;
+        }
+
+
+        /* Título */
+
+        .form-area h2 {
+            color: #092c5c;
+
+            font-size: 51px;
+
+            line-height: 1;
+
+            letter-spacing: -2px;
+
+            margin-bottom: 24px;
+        }
+
+
+        /* Descrição */
+
+        .descricao {
+            color: #7187ad;
+
+            font-size: 22px;
+
+            line-height: 1.45;
+
+            margin-bottom: 48px;
+        }
+
+
+        /* ==================================================
+           CAMPOS
+        ================================================== */
+
+        .campo {
+            width: 100%;
+            height: 76px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            border: 2px solid #d6e0ef;
+
+            border-radius: 15px;
+
+            margin-bottom: 25px;
+
+            background: white;
+
+            transition: 0.2s;
+        }
+
+        .campo:focus-within {
+            border-color: #3676ce;
+
+            box-shadow:
+                0 0 0 3px rgba(54, 118, 206, 0.08);
+        }
+
+
+        /* Ícone */
+
+        .campo-icone {
+            width: 70px;
+
+            text-align: center;
+
+            color: #5e78a0;
+
+            font-size: 27px;
+        }
+
+
+        /* Input */
+
+        .campo input {
+            width: calc(100% - 110px);
+
+            height: 100%;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            color: #173c6b;
+
+            font-size: 19px;
+        }
+
+        .campo input::placeholder {
+            color: #9badc8;
+        }
+
+
+        /* Botão olho */
+
+        .mostrar-senha {
+            position: absolute;
+
+            right: 18px;
+
+            border: none;
+
+            background: transparent;
+
+            color: #637da4;
+
+            font-size: 22px;
+
+            cursor: pointer;
+        }
+
+
+        /* ==================================================
+           OPÇÕES
+        ================================================== */
+
+        .opcoes {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin: 5px 5px 35px;
+        }
+
+        .lembrar {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #7186aa;
+
+            font-size: 17px;
+
+            cursor: pointer;
+        }
+
+        .lembrar input {
+            display: none;
+        }
+
+
+        /* Checkbox */
+
+        .checkbox {
+            width: 30px;
+            height: 30px;
+
+            border: 2px solid #9db2d1;
+
+            border-radius: 6px;
+
+            position: relative;
+        }
+
+        .lembrar input:checked + .checkbox {
+            background: #1267d2;
+
+            border-color: #1267d2;
+        }
+
+        .lembrar input:checked + .checkbox::after {
+            content: "✓";
+
+            position: absolute;
+
+            left: 5px;
+            top: 0;
+
+            color: white;
+
+            font-size: 20px;
+
+            font-weight: bold;
+        }
+
+
+        /* Esqueci senha */
+
+        .esqueci {
+            color: #0964d5;
+
+            text-decoration: none;
+
+            font-size: 17px;
+
+            font-weight: bold;
+        }
+
+
+        /* ==================================================
+           BOTÃO ENTRAR
+        ================================================== */
+
+        .btn-entrar {
+            width: 100%;
+            height: 78px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background: linear-gradient(
+                90deg,
+                #286dcc,
+                #1d66cb
+            );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 25px;
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .btn-entrar:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(29, 102, 203, 0.25);
+        }
+
+        .seta-entrar {
+            font-size: 38px;
+
+            font-weight: normal;
+        }
+
+
+        /* ==================================================
+           SEPARADOR
+        ================================================== */
+
+        .separador {
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 22px;
+
+            margin: 48px 0 30px;
+        }
+
+        .separador span {
+            flex: 1;
+
+            height: 1px;
+
+            background: #d9e1ed;
+        }
+
+        .separador p {
+            color: #7186a8;
+
+            font-size: 18px;
+        }
+
+
+        /* ==================================================
+           GOOGLE
+        ================================================== */
+
+        .btn-google {
+            width: 100%;
+            height: 75px;
+
+            border: 2px solid #d0dbea;
+
+            border-radius: 15px;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 25px;
+
+            color: #264574;
+
+            font-size: 19px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .btn-google:hover {
+            background: #f8faff;
+
+            border-color: #b8c9e2;
+        }
+
+
+        /* ==================================================
+           GOOGLE - LETRA
+        ================================================== */
+
+        .google-logo {
+            font-size: 34px;
+
+            font-weight: bold;
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                45deg,
+                #4285f4,
+                #34a853,
+                #fbbc05,
+                #ea4335
+            );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* ==================================================
+           RESPONSIVIDADE
+        ================================================== */
+
+        @media (max-width: 1100px) {
+
+            .logo-nome {
+                font-size: 58px;
+            }
+
+            .slogan {
+                font-size: 21px;
+            }
+
+            .beneficios {
+                width: 90%;
+            }
+
+            .form-area {
+                width: 85%;
+            }
+
+            .descricao {
+                font-size: 19px;
+            }
+        }
+
+
+        @media (max-width: 800px) {
+
+            .login-container {
+                flex-direction: column;
+            }
+
+            .lado-esquerdo,
+            .lado-direito {
+                width: 100%;
+            }
+
+            .lado-esquerdo {
+                min-height: 620px;
+            }
+
+            .conteudo-esquerdo {
+                min-height: 620px;
+
+                padding-top: 60px;
+            }
+
+            .forma-baixo {
+                display: none;
+            }
+
+            .frase-final,
+            .linha-final {
+                display: none;
+            }
+
+            .lado-direito {
+                min-height: 700px;
+            }
+
+            .form-area {
+                padding-top: 140px;
+
+                padding-bottom: 50px;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            .lado-esquerdo {
+                min-height: 560px;
+            }
+
+            .conteudo-esquerdo {
+                min-height: 560px;
+
+                padding-top: 35px;
+            }
+
+            .icone-cerebro {
+                transform: scale(0.75);
+            }
+
+            .logo-nome {
+                font-size: 50px;
+            }
+
+            .slogan {
+                font-size: 18px;
+
+                margin-top: 22px;
+            }
+
+            .beneficios {
+                width: 95%;
+
+                margin-top: 30px;
+            }
+
+            .beneficio-icone {
+                font-size: 28px;
+            }
+
+            .beneficio p {
+                font-size: 12px;
+            }
+
+            .linha {
+                height: 60px;
+            }
+
+            .cadastro {
+                top: 25px;
+                right: 25px;
+            }
+
+            .cadastro p {
+                font-size: 13px;
+            }
+
+            .cadastro a {
+                font-size: 16px;
+            }
+
+            .form-area {
+                width: 90%;
+
+                padding-top: 120px;
+            }
+
+            .form-area h2 {
+                font-size: 38px;
+            }
+
+            .descricao {
+                font-size: 16px;
+
+                margin-bottom: 30px;
+            }
+
+            .campo {
+                height: 65px;
+
+                margin-bottom: 18px;
+            }
+
+            .opcoes {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 18px;
+            }
+
+            .btn-entrar {
+                height: 65px;
+
+                font-size: 21px;
+            }
+
+            .btn-google {
+                height: 65px;
+
+                font-size: 16px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         TELA DE LOGIN
+    ================================================== -->
+
+    <main class="login-container">
+
+
+        <!-- ==================================================
+             LADO ESQUERDO
+        ================================================== -->
+
+        <section class="lado-esquerdo">
+
+            <div class="circulo-topo"></div>
+
+
+            <div class="conteudo-esquerdo">
+
+
+                <!-- LOGO -->
+
+                <div class="icone-cerebro">
+
+                    <span class="raio raio-1"></span>
+                    <span class="raio raio-2"></span>
+                    <span class="raio raio-3"></span>
+                    <span class="raio raio-4"></span>
+                    <span class="raio raio-5"></span>
+
+
+                    <div class="lampada">
+
+                        <div class="cerebro"></div>
+
+                    </div>
+
+
+                    <div class="base-lampada"></div>
+
+                </div>
+
+
+                <!-- NOME -->
+
+                <h1 class="logo-nome">
+
+                    <span class="mente">
+                        Mente
+                    </span>
+
+                    <span class="ativa">
+                        Ativa
+                    </span>
+
+                </h1>
+
+
+                <!-- SLOGAN -->
+
+                <p class="slogan">
+
+                    Mais aprendizado,<br>
+
+                    mais oportunidades.
+
+                </p>
+
+
+                <!-- BENEFÍCIOS -->
+
+                <div class="beneficios">
+
+
+                    <div class="beneficio">
+
+                        <div class="beneficio-icone">
+                            ♧
+                        </div>
+
+                        <p>
+                            Estude<br>
+                            com foco
+                        </p>
+
+                    </div>
+
+
+                    <div class="linha"></div>
+
+
+                    <div class="beneficio">
+
+                        <div class="beneficio-icone">
+                            ↗
+                        </div>
+
+                        <p>
+                            Acompanhe<br>
+                            seu progresso
+                        </p>
+
+                    </div>
+
+
+                    <div class="linha"></div>
+
+
+                    <div class="beneficio">
+
+                        <div class="beneficio-icone">
+                            ◎
+                        </div>
+
+                        <p>
+                            Conquiste<br>
+                            seus objetivos
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FRASE FINAL -->
+
+                <p class="frase-final">
+
+                    Sua mente<br>
+                    é o seu maior<br>
+                    projeto!
+
+                </p>
+
+
+                <div class="linha-final"></div>
+
+            </div>
+
+
+            <!-- FORMAS INFERIORES -->
+
+            <div class="forma-baixo"></div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             LADO DIREITO
+        ================================================== -->
+
+        <section class="lado-direito">
+
+
+            <!-- CADASTRO -->
+
+            <div class="cadastro">
+
+                <p>
+                    Ainda não tem uma conta?
+                </p>
+
+                <a href="cadastro.html">
+                    Cadastre-se
+                    <span class="seta-cadastro"></a>→</span>
+                </a>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <div class="form-area">
+
+
+                <h2>
+                    Bem-vindo(a)!
+                </h2>
+
+
+                <p class="descricao">
+
+                    Faça seu login para acessar o Mente Ativa<br>
+
+                    e continuar sua jornada de aprendizado.
+
+                </p>
+
+
+                <form id="loginForm">
+
+
+                    <!-- USUÁRIO -->
+
+                    <div class="campo">
+
+                        <span class="campo-icone">
+                            ♙
+                        </span>
+
+                        <input
+                            type="text"
+                            id="usuario"
+                            placeholder="E-mail ou usuário"
+                            autocomplete="username"
+                        >
+
+                    </div>
+
+
+                    <!-- SENHA -->
+
+                    <div class="campo">
+
+                        <span class="campo-icone">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            placeholder="Senha"
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="mostrar-senha"
+                            id="mostrarSenha"
+                            aria-label="Mostrar senha"
+                        >
+                            ◉
+                        </button>
+
+                    </div>
+
+
+                    <!-- OPÇÕES -->
+
+                    <div class="opcoes">
+
+
+                        <label class="lembrar">
+
+                            <input
+                                type="checkbox"
+                                id="lembrar"
+                            >
+
+                            <span class="checkbox"></span>
+
+                            <span>
+                                Lembrar de mim
+                            </span>
+
+                        </label>
+
+
+                        <a
+                            href="#"
+                            class="esqueci"
+                        >
+                            Esqueceu sua senha?
+                        </a>
+
+                    </div>
+
+
+                    <!-- BOTÃO ENTRAR -->
+
+                    <button
+                        type="submit"
+                        class="btn-entrar"
+                    >
+                <div>
+                    <a href="/templates/painel.html">
+                    Entrar
+                    <span class=""></a>→</span>
+                    </a>
+                </div>
+                </button>
+
+                    </button>
+
+                </form>
+
+
+                <!-- SEPARADOR -->
+
+                <div class="separador">
+
+                    <span></span>
+
+                    <p>
+                        ou
+                    </p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- GOOGLE -->
+
+                <button
+                    type="button"
+                    class="btn-google"
+                    id="googleLogin"
+                >
+
+                    <span class="google-logo">
+                        G
+                    </span>
+
+                    <span>
+                        Entrar com o Google
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script>
+
+// ================================================
+    // MOSTRAR E ESCONDER SENHA
+    // ================================================
+
+    const senhaInput = document.getElementById("senha");
+    const botaoSenha = document.getElementById("mostrarSenha");
+
+    botaoSenha.addEventListener("click", function () {
+
+        if (senhaInput.type === "password") {
+
+            senhaInput.type = "text";
+            botaoSenha.textContent = "◉";
+
+        } else {
+
+            senhaInput.type = "password";
+            botaoSenha.textContent = "◉";
+
+        }
+
+    });
+
+
+    // ================================================
+    // FORMULÁRIO DE LOGIN
+    // ================================================
+
+    const formulario = document.getElementById("loginForm");
+
+    formulario.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const usuario = document
+            .getElementById("usuario")
+            .value
+            .trim();
+
+        const senha = document
+            .getElementById("senha")
+            .value
+            .trim();
+
+
+        // Verifica se o usuário foi preenchido
+        if (usuario === "") {
+
+            alert("Digite seu usuário.");
+
+            document.getElementById("usuario").focus();
+
+            return;
+        }
+
+
+        // Verifica se a senha foi preenchida
+        if (senha === "") {
+
+            alert("Digite sua senha.");
+
+            document.getElementById("senha").focus();
+
+            return;
+        }
+
+
+        // ================================================
+        // LOGIN CORRETO
+        // ================================================
+
+        if (usuario === "kayo" && senha === "1234") {
+
+            // Vai para a página principal
+            window.location.href = "/painel";
+
+        } else {
+
+            alert("Usuário ou senha incorretos.");
+
+        }
+
+    });
+
+        // ================================================
+        // BOTÃO GOOGLE
+        // ================================================
+
+        const google =
+            document.getElementById("googleLogin");
+
+
+        google.addEventListener("click", function () {
+
+            alert("Login com Google selecionado.");
+
+        });
+
+    </script>
+
+</body>
+
+</html>

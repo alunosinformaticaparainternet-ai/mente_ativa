@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Consultar Anotações</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            padding: 40px;
+            color: #333;
+        }
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
+
+        .cabecalho {
+            max-width: 1450px;
+            margin: 0 auto 35px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .voltar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 120px;
+            height: 48px;
+            padding: 0 18px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #087cf5, #0752c8);
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 87, 201, 0.25);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .voltar:hover {
+            background: linear-gradient(135deg, #0752c8, #0647a5);
+            transform: translateX(-4px);
+            box-shadow: 0 8px 18px rgba(0, 87, 201, 0.35);
+        }
+
+        .voltar span:first-child {
+            font-size: 22px;
+        }
+
+        .titulo h1 {
+            color: #0757c9;
+            font-size: 42px;
+            margin-bottom: 5px;
+        }
+
+        .titulo p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* =========================
+           SELEÇÃO
+        ========================= */
+
+        .selecao {
+            max-width: 1450px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #087cf5, #0752c8);
+            border: 5px solid #1685f5;
+            border-radius: 30px;
+            padding: 25px 30px;
+            color: white;
+        }
+
+        .selecao h2 {
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .selecao-conteudo {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo label {
+            font-weight: bold;
+        }
+
+        .campo select,
+        .campo input {
+            width: 100%;
+            padding: 13px 15px;
+            border: none;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            color: #333;
+        }
+
+        /* =========================
+           ANOTAÇÕES
+        ========================= */
+
+        .anotacoes {
+            max-width: 1450px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .card-anotacao {
+            background: linear-gradient(135deg, #087cf5, #0752c8);
+            border: 5px solid #1685f5;
+            border-radius: 30px;
+            padding: 25px;
+            min-height: 230px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 89, 200, 0.25);
+            transition: 0.3s;
+        }
+
+        .card-anotacao:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 89, 200, 0.30);
+        }
+
+        .card-anotacao h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .card-anotacao .data {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 18px;
+        }
+
+        .card-anotacao p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           BOTÕES EDITAR E EXCLUIR
+        ========================= */
+
+        .acoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .botao-editar,
+        .botao-excluir {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .botao-editar {
+            background: white;
+            color: #0757c9;
+        }
+
+        .botao-editar:hover {
+            background: #e8f2ff;
+            transform: translateY(-2px);
+        }
+
+        .botao-excluir {
+            background: #ff4d4d;
+            color: white;
+        }
+
+        .botao-excluir:hover {
+            background: #d93636;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           NOVA ANOTAÇÃO
+        ========================= */
+
+        .nova-anotacao {
+            max-width: 1450px;
+            margin: 30px auto 0;
+            background: #f5f7fb;
+            border: 3px solid #1685f5;
+            border-radius: 30px;
+            padding: 30px;
+        }
+
+        .nova-anotacao h2 {
+            color: #0757c9;
+            font-size: 27px;
+            margin-bottom: 22px;
+        }
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .formulario .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        .formulario label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .formulario input,
+        .formulario select,
+        .formulario textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #d7e2f0;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .formulario input:focus,
+        .formulario select:focus,
+        .formulario textarea:focus {
+            border-color: #1685f5;
+            box-shadow: 0 0 0 3px rgba(22, 133, 245, 0.10);
+        }
+
+        .formulario textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        /* =========================
+           BOTÕES DO FORMULÁRIO
+        ========================= */
+
+        .botoes-formulario {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .botao-salvar {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #087cf5, #0752c8);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 87, 201, 0.20);
+        }
+
+        .botao-salvar:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #0752c8, #0647a5);
+        }
+
+        .botao-cancelar {
+            display: none;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #777;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .botao-cancelar:hover {
+            background: #555;
+        }
+
+        /* =========================
+           RESPONSIVIDADE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            body {
+                padding: 30px 20px;
+            }
+
+            .cabecalho {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .titulo h1 {
+                font-size: 34px;
+            }
+
+            .selecao-conteudo {
+                grid-template-columns: 1fr;
+            }
+
+            .anotacoes {
+                grid-template-columns: 1fr;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .formulario .campo-completo {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .cabecalho {
+                margin-bottom: 25px;
+            }
+
+            .voltar {
+                min-width: 100px;
+                height: 44px;
+                padding: 0 14px;
+                font-size: 14px;
+            }
+
+            .voltar span:first-child {
+                font-size: 19px;
+            }
+
+            .titulo h1 {
+                font-size: 30px;
+            }
+
+            .titulo p {
+                font-size: 15px;
+            }
+
+            .selecao,
+            .nova-anotacao,
+            .card-anotacao {
+                border-radius: 23px;
+            }
+
+            .selecao {
+                padding: 20px;
+            }
+
+            .nova-anotacao {
+                padding: 20px;
+            }
+
+            .card-anotacao {
+                padding: 20px;
+            }
+
+            .acoes {
+                flex-direction: column;
+            }
+
+            .botao-editar,
+            .botao-excluir {
+                width: 100%;
+            }
+
+            .botoes-formulario {
+                flex-direction: column;
+            }
+
+            .botao-salvar,
+            .botao-cancelar {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <!-- BOTÃO VOLTAR -->
+
+        <a href="#" class="voltar" onclick="voltarParaPainel(event)">
+
+            <span>←</span>
+
+            <span>Voltar</span>
+
+        </a>
+
+        <div class="titulo">
+
+            <h1>
+                Consultar Anotações
+            </h1>
+
+            <p>
+                Visualize e registre anotações das disciplinas
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- SELEÇÃO -->
+
+    <section class="selecao">
+
+        <h2>
+            Selecionar disciplina
+        </h2>
+
+        <div class="selecao-conteudo">
+
+            <div class="campo">
+
+                <label for="disciplina">
+                    Disciplina
+                </label>
+
+                <select id="disciplina">
+
+                    <option>
+                        Selecione uma disciplina
+                    </option>
+
+                    <option>
+                        Língua Portuguesa
+                    </option>
+
+                    <option>
+                        Matemática
+                    </option>
+
+                    <option>
+                        História
+                    </option>
+
+                    <option>
+                        Geografia
+                    </option>
+
+                    <option>
+                        Ciências
+                    </option>
+
+                    <option>
+                        Inglês
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="periodo">
+                    Período
+                </label>
+
+                <select id="periodo">
+
+                    <option>
+                        Todos os períodos
+                    </option>
+
+                    <option>
+                        1º Bimestre
+                    </option>
+
+                    <option>
+                        2º Bimestre
+                    </option>
+
+                    <option>
+                        3º Bimestre
+                    </option>
+
+                    <option>
+                        4º Bimestre
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANOTAÇÕES -->
+
+    <section class="anotacoes" id="listaAnotacoes">
+    </section>
+
+
+    <!-- NOVA ANOTAÇÃO -->
+
+    <section class="nova-anotacao">
+
+        <h2 id="tituloFormulario">
+            Adicionar nova anotação
+        </h2>
+
+        <div class="formulario">
+
+            <div class="campo">
+
+                <label for="novaDisciplina">
+                    Disciplina
+                </label>
+
+                <select id="novaDisciplina">
+
+                    <option value="">
+                        Selecione
+                    </option>
+
+                    <option>
+                        Língua Portuguesa
+                    </option>
+
+                    <option>
+                        Matemática
+                    </option>
+
+                    <option>
+                        História
+                    </option>
+
+                    <option>
+                        Geografia
+                    </option>
+
+                    <option>
+                        Ciências
+                    </option>
+
+                    <option>
+                        Inglês
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="novaData">
+                    Data
+                </label>
+
+                <input
+                    type="date"
+                    id="novaData"
+                >
+
+            </div>
+
+
+            <div class="campo campo-completo">
+
+                <label for="textoAnotacao">
+                    Anotação
+                </label>
+
+                <textarea
+                    id="textoAnotacao"
+                    placeholder="Digite a anotação..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="botoes-formulario">
+
+            <button
+                class="botao-salvar"
+                id="botaoSalvar"
+                onclick="salvarAnotacao()"
+            >
+                Salvar anotação
+            </button>
+
+            <button
+                class="botao-cancelar"
+                id="botaoCancelar"
+                onclick="cancelarEdicao()"
+            >
+                Cancelar
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        /* =========================
+           BOTÃO VOLTAR
+        ========================= */
+
+        function voltarParaPainel(event) {
+
+            event.preventDefault();
+
+            window.location.href = "/painel";
+
+        }
+
+
+        /* =========================
+           ANOTAÇÕES INICIAIS
+        ========================= */
+
+        let anotacoes = [
+
+            {
+                id: 1,
+                disciplina: "Língua Portuguesa",
+                data: "2026-09-30",
+                texto: "Estudamos interpretação de texto, gêneros textuais e produção textual. O aluno apresentou bom desempenho nas atividades realizadas."
+            },
+
+            {
+                id: 2,
+                disciplina: "Matemática",
+                data: "2026-09-30",
+                texto: "Foram trabalhadas operações matemáticas, frações e resolução de problemas. O aluno participou das atividades propostas."
+            },
+
+            {
+                id: 3,
+                disciplina: "História",
+                data: "2026-09-30",
+                texto: "Foram estudados acontecimentos históricos e seus impactos na sociedade. O aluno demonstrou interesse durante as aulas."
+            },
+
+            {
+                id: 4,
+                disciplina: "Ciências",
+                data: "2026-09-30",
+                texto: "Foram abordados conteúdos relacionados ao meio ambiente, aos seres vivos e à importância da preservação ambiental."
+            }
+
+        ];
+
+
+        let idEditando = null;
+
+
+        /* =========================
+           MOSTRAR ANOTAÇÕES
+        ========================= */
+
+        function mostrarAnotacoes() {
+
+            const lista =
+                document.getElementById("listaAnotacoes");
+
+            lista.innerHTML = "";
+
+
+            anotacoes.forEach(function(anotacao) {
+
+                const card =
+                    document.createElement("div");
+
+                card.className = "card-anotacao";
+
+
+                let dataFormatada = "";
+
+                if (anotacao.data) {
+
+                    const partes =
+                        anotacao.data.split("-");
+
+                    dataFormatada =
+                        partes[2] +
+                        "/" +
+                        partes[1] +
+                        "/" +
+                        partes[0];
+
+                }
+
+
+                card.innerHTML = `
+
+                    <h2>
+                        ${anotacao.disciplina}
+                    </h2>
+
+                    <div class="data">
+                        ${dataFormatada}
+                    </div>
+
+                    <p>
+                        ${anotacao.texto}
+                    </p>
+
+                    <div class="acoes">
+
+                        <button
+                            class="botao-editar"
+                            onclick="editarAnotacao(${anotacao.id})"
+                        >
+                            ✏ Editar
+                        </button>
+
+                        <button
+                            class="botao-excluir"
+                            onclick="excluirAnotacao(${anotacao.id})"
+                        >
+                            🗑 Excluir
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                lista.appendChild(card);
+
+            });
+
+        }
+
+
+        /* =========================
+           SALVAR / EDITAR
+        ========================= */
+
+        function salvarAnotacao() {
+
+            const disciplina =
+                document.getElementById(
+                    "novaDisciplina"
+                ).value;
+
+            const data =
+                document.getElementById(
+                    "novaData"
+                ).value;
+
+            const texto =
+                document.getElementById(
+                    "textoAnotacao"
+                ).value;
+
+
+            if (
+                disciplina === "" ||
+                data === "" ||
+                texto.trim() === ""
+            ) {
+
+                alert(
+                    "Preencha todos os campos."
+                );
+
+                return;
+
+            }
+
+
+            /* EDITANDO */
+
+            if (idEditando !== null) {
+
+                const anotacao =
+                    anotacoes.find(function(item) {
+
+                        return item.id === idEditando;
+
+                    });
+
+
+                anotacao.disciplina =
+                    disciplina;
+
+                anotacao.data =
+                    data;
+
+                anotacao.texto =
+                    texto;
+
+
+                alert(
+                    "Anotação alterada com sucesso!"
+                );
+
+
+                idEditando = null;
+
+
+                document.getElementById(
+                    "tituloFormulario"
+                ).textContent =
+                    "Adicionar nova anotação";
+
+
+                document.getElementById(
+                    "botaoSalvar"
+                ).textContent =
+                    "Salvar anotação";
+
+
+                document.getElementById(
+                    "botaoCancelar"
+                ).style.display =
+                    "none";
+
+            }
+
+            /* NOVA ANOTAÇÃO */
+
+            else {
+
+                const novaAnotacao = {
+
+                    id: Date.now(),
+
+                    disciplina: disciplina,
+
+                    data: data,
+
+                    texto: texto
+
+                };
+
+
+                anotacoes.push(
+                    novaAnotacao
+                );
+
+
+                alert(
+                    "Anotação adicionada com sucesso!"
+                );
+
+            }
+
+
+            limparFormulario();
+
+            mostrarAnotacoes();
+
+        }
+
+
+        /* =========================
+           EDITAR ANOTAÇÃO
+        ========================= */
+
+        function editarAnotacao(id) {
+
+            const anotacao =
+                anotacoes.find(function(item) {
+
+                    return item.id === id;
+
+                });
+
+
+            if (!anotacao) {
+                return;
+            }
+
+
+            idEditando = id;
+
+
+            document.getElementById(
+                "novaDisciplina"
+            ).value =
+                anotacao.disciplina;
+
+
+            document.getElementById(
+                "novaData"
+            ).value =
+                anotacao.data;
+
+
+            document.getElementById(
+                "textoAnotacao"
+            ).value =
+                anotacao.texto;
+
+
+            document.getElementById(
+                "tituloFormulario"
+            ).textContent =
+                "Editar anotação";
+
+
+            document.getElementById(
+                "botaoSalvar"
+            ).textContent =
+                "Salvar alteração";
+
+
+            document.getElementById(
+                "botaoCancelar"
+            ).style.display =
+                "block";
+
+
+            document.querySelector(
+                ".nova-anotacao"
+            ).scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+        /* =========================
+           EXCLUIR ANOTAÇÃO
+        ========================= */
+
+        function excluirAnotacao(id) {
+
+            const confirmar =
+                confirm(
+                    "Tem certeza que deseja excluir esta anotação?"
+                );
+
+
+            if (!confirmar) {
+                return;
+            }
+
+
+            anotacoes =
+                anotacoes.filter(function(item) {
+
+                    return item.id !== id;
+
+                });
+
+
+            alert(
+                "Anotação excluída com sucesso!"
+            );
+
+
+            mostrarAnotacoes();
+
+        }
+
+
+        /* =========================
+           CANCELAR EDIÇÃO
+        ========================= */
+
+        function cancelarEdicao() {
+
+            idEditando = null;
+
+
+            limparFormulario();
+
+
+            document.getElementById(
+                "tituloFormulario"
+            ).textContent =
+                "Adicionar nova anotação";
+
+
+            document.getElementById(
+                "botaoSalvar"
+            ).textContent =
+                "Salvar anotação";
+
+
+            document.getElementById(
+                "botaoCancelar"
+            ).style.display =
+                "none";
+
+        }
+
+
+        /* =========================
+           LIMPAR FORMULÁRIO
+        ========================= */
+
+        function limparFormulario() {
+
+            document.getElementById(
+                "novaDisciplina"
+            ).value = "";
+
+
+            document.getElementById(
+                "novaData"
+            ).value = "";
+
+
+            document.getElementById(
+                "textoAnotacao"
+            ).value = "";
+
+        }
+
+
+        /* =========================
+           INICIAR PÁGINA
+        ========================= */
+
+        mostrarAnotacoes();
+
+    </script>
+
+</body>
+
+</html>
