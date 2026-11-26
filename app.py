@@ -1,4 +1,4 @@
-from Flask import Flask, request, redirect, render_template, jsonify
+from flask import Flask, request, redirect, render_template, jsonify
 import sqlite3
 
 app = Flask(__name__)
