@@ -1,4 +1,4 @@
-Flask
+flask
 itsdangerous
 Werkzeug
 gunicorn
